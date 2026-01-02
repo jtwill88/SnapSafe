@@ -1,0 +1,20 @@
+{
+  "appId": "com.snapsafe.app",
+  "appName": "PPE Vault",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "always",
+    "allowsLinkPreview": false
+  },
+  "plugins": {
+    "Camera": {
+      "ios": {
+        "permissions": {
+          "camera": "PPE Vault needs camera access to capture PPE verification photos",
+          "photos": "PPE Vault needs photo library access to save and manage PPE photos"
+        }
+      }
+    }
+  }
+}

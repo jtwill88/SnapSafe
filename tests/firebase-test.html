@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Test - SnapSafe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .test-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .test-card h2 {
+            color: #2196F3;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status.pending {
+            background: #FFF3CD;
+            color: #856404;
+        }
+        .status.success {
+            background: #D4EDDA;
+            color: #155724;
+        }
+        .status.error {
+            background: #F8D7DA;
+            color: #721C24;
+        }
+        .test-result {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 6px;
+            background: #F8F9FA;
+            font-family: monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+        .btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #1976D2;
+        }
+        .btn.danger {
+            background: #F44336;
+        }
+        .btn.danger:hover {
+            background: #D32F2F;
+        }
+        .input-group {
+            margin-bottom: 12px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+        .log-entry {
+            padding: 8px;
+            margin: 4px 0;
+            border-left: 3px solid #2196F3;
+            background: #F8F9FA;
+            font-size: 13px;
+        }
+        .log-entry.error {
+            border-left-color: #F44336;
+            background: #FFEBEE;
+        }
+        .log-entry.success {
+            border-left-color: #4CAF50;
+            background: #E8F5E9;
+        }
+        #logContainer {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔥 Firebase Test Suite</h1>
+            <p>SnapSafe - Firebase Integration Testing</p>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="test-card">
+            <h2>
+                <span>📡</span> Connection Status
+                <span id="connectionStatus" class="status pending">Checking...</span>
+            </h2>
+            <div id="connectionResult" class="test-result">Initializing Firebase...</div>
+        </div>
+
+        <div class="two-col">
+            <!-- Authentication Tests -->
+            <div class="test-card">
+                <h2>
+                    <span>🔐</span> Authentication
+                    <span id="authStatus" class="status pending">Not tested</span>
+                </h2>
+                
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="testEmail" placeholder="test@example.com" value="test@snapsafe.com">
+                </div>
+                
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="testPassword" placeholder="password" value="TestPass123!">
+                </div>
+                
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="testName" placeholder="John Doe" value="Test User">
+                </div>
+                
+                <button class="btn" onclick="runRegisterTest()">Register New User</button>
+                <button class="btn" onclick="runLoginTest()">Login</button>
+                <button class="btn danger" onclick="runLogoutTest()">Logout</button>
+                
+                <div id="authResult" class="test-result" style="display:none;"></div>
+            </div>
+
+            <!-- Firestore Tests -->
+            <div class="test-card">
+                <h2>
+                    <span>🗄️</span> Firestore Database
+                    <span id="firestoreStatus" class="status pending">Not tested</span>
+                </h2>
+                
+                <button class="btn" onclick="runFirestoreReadTest()">Test Read</button>
+                <button class="btn" onclick="runFirestoreWriteTest()">Test Write</button>
+                <button class="btn" onclick="runSubmissionTest()">Create Submission</button>
+                
+                <div id="firestoreResult" class="test-result" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- Storage Tests -->
+        <div class="test-card">
+            <h2>
+                <span>📦</span> Cloud Storage
+                <span id="storageStatus" class="status pending">Not tested</span>
+            </h2>
+            
+            <input type="file" id="testFile" accept="image/*" style="margin: 10px 0;">
+            <button class="btn" onclick="runStorageUploadTest()">Upload Test Image</button>
+            <button class="btn" onclick="runStorageReadTest()">List Files</button>
+            
+            <div id="storageResult" class="test-result" style="display:none;"></div>
+        </div>
+
+        <!-- Complete Integration Test -->
+        <div class="test-card">
+            <h2>
+                <span>🚀</span> Run All Tests
+            </h2>
+            <button class="btn" onclick="runAllTests()" style="font-size: 16px; padding: 12px 24px;">
+                Run Complete Test Suite
+            </button>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="test-card">
+            <h2>
+                <span>📋</span> Activity Log
+            </h2>
+            <button class="btn" onclick="clearLog()">Clear Log</button>
+            <div id="logContainer"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { 
+            getAuth, 
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged 
+        } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { 
+            getFirestore, 
+            collection, 
+            doc, 
+            setDoc, 
+            getDoc, 
+            getDocs,
+            query,
+            where,
+            serverTimestamp
+        } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        import { 
+            getStorage, 
+            ref, 
+            uploadBytes, 
+            getDownloadURL,
+            listAll
+        } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js';
+        import firebaseConfig from '../config/firebase-config.js';
+
+        // Global variables
+        let app, auth, db, storage;
+        let currentTestUser = null;
+
+        // Initialize Firebase
+        async function initFirebase() {
+            try {
+                log('Initializing Firebase...', 'info');
+                
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                storage = getStorage(app);
+
+                // Set up auth state listener
+                onAuthStateChanged(auth, (user) => {
+                    currentTestUser = user;
+                    if (user) {
+                        log(`Auth state: Logged in as ${user.email}`, 'success');
+                    } else {
+                        log('Auth state: No user logged in', 'info');
+                    }
+                });
+
+                setStatus('connectionStatus', 'success', 'Connected');
+                document.getElementById('connectionResult').textContent = 
+                    `✅ Successfully connected to Firebase\n` +
+                    `Project ID: ${firebaseConfig.projectId}\n` +
+                    `Auth Domain: ${firebaseConfig.authDomain}\n` +
+                    `Storage Bucket: ${firebaseConfig.storageBucket}`;
+                
+                log('✅ Firebase initialized successfully', 'success');
+
+                // Store globally for test functions
+                window.app = app;
+                window.auth = auth;
+                window.db = db;
+                window.storage = storage;
+                
+                return true;
+            } catch (error) {
+                setStatus('connectionStatus', 'error', 'Failed');
+                document.getElementById('connectionResult').textContent = 
+                    `❌ Connection failed: ${error.message}`;
+                log(`❌ Firebase initialization failed: ${error.message}`, 'error');
+                return false;
+            }
+        }
+
+        // Utility functions
+        function log(message, type = 'info') {
+            const logContainer = document.getElementById('logContainer');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            const timestamp = new Date().toLocaleTimeString();
+            entry.textContent = `[${timestamp}] ${message}`;
+            logContainer.insertBefore(entry, logContainer.firstChild);
+        }
+
+        window.clearLog = function() {
+            document.getElementById('logContainer').innerHTML = '';
+        }
+
+        function setStatus(elementId, status, text) {
+            const element = document.getElementById(elementId);
+            element.className = `status ${status}`;
+            element.textContent = text;
+        }
+
+        function showResult(elementId, content) {
+            const element = document.getElementById(elementId);
+            element.textContent = content;
+            element.style.display = 'block';
+        }
+
+        // Authentication Tests
+        window.runRegisterTest = async function() {
+            const email = document.getElementById('testEmail').value;
+            const password = document.getElementById('testPassword').value;
+            const name = document.getElementById('testName').value;
+
+            try {
+                log(`Attempting to register: ${email}`, 'info');
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // Create user document
+                await setDoc(doc(db, 'users', user.uid), {
+                    email: email,
+                    name: name,
+                    role: 'worker',
+                    companyId: 'test-company',
+                    createdAt: serverTimestamp()
+                });
+
+                setStatus('authStatus', 'success', 'Registered');
+                showResult('authResult', 
+                    `✅ User registered successfully!\n` +
+                    `UID: ${user.uid}\n` +
+                    `Email: ${user.email}`
+                );
+                log(`✅ User registered: ${email}`, 'success');
+            } catch (error) {
+                setStatus('authStatus', 'error', 'Failed');
+                showResult('authResult', `❌ Registration failed: ${error.message}`);
+                log(`❌ Registration error: ${error.message}`, 'error');
+            }
+        }
+
+        window.runLoginTest = async function() {
+            const email = document.getElementById('testEmail').value;
+            const password = document.getElementById('testPassword').value;
+
+            try {
+                log(`Attempting login: ${email}`, 'info');
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                setStatus('authStatus', 'success', 'Logged In');
+                showResult('authResult', 
+                    `✅ Login successful!\n` +
+                    `UID: ${user.uid}\n` +
+                    `Email: ${user.email}`
+                );
+                log(`✅ Login successful: ${email}`, 'success');
+            } catch (error) {
+                setStatus('authStatus', 'error', 'Failed');
+                showResult('authResult', `❌ Login failed: ${error.message}`);
+                log(`❌ Login error: ${error.message}`, 'error');
+            }
+        }
+
+        window.runLogoutTest = async function() {
+            try {
+                log('Logging out...', 'info');
+                await signOut(auth);
+                setStatus('authStatus', 'success', 'Logged Out');
+                showResult('authResult', '✅ Logout successful!');
+                log('✅ Logout successful', 'success');
+            } catch (error) {
+                setStatus('authStatus', 'error', 'Failed');
+                showResult('authResult', `❌ Logout failed: ${error.message}`);
+                log(`❌ Logout error: ${error.message}`, 'error');
+            }
+        }
+
+        // Firestore Tests
+        window.runFirestoreReadTest = async function() {
+            if (!currentTestUser) {
+                showResult('firestoreResult', '❌ Please login first');
+                log('Firestore read test failed: No user logged in', 'error');
+                return;
+            }
+
+            try {
+                log('Testing Firestore read...', 'info');
+                const userDoc = await getDoc(doc(db, 'users', currentTestUser.uid));
+                
+                if (userDoc.exists()) {
+                    setStatus('firestoreStatus', 'success', 'Read OK');
+                    showResult('firestoreResult', 
+                        `✅ Document read successfully!\n` +
+                        JSON.stringify(userDoc.data(), null, 2)
+                    );
+                    log('✅ Firestore read successful', 'success');
+                } else {
+                    showResult('firestoreResult', '⚠️ Document does not exist');
+                    log('Firestore read: Document not found', 'info');
+                }
+            } catch (error) {
+                setStatus('firestoreStatus', 'error', 'Failed');
+                showResult('firestoreResult', `❌ Read failed: ${error.message}`);
+                log(`❌ Firestore read error: ${error.message}`, 'error');
+            }
+        }
+
+        window.runFirestoreWriteTest = async function() {
+            if (!currentTestUser) {
+                showResult('firestoreResult', '❌ Please login first');
+                log('Firestore write test failed: No user logged in', 'error');
+                return;
+            }
+
+            try {
+                log('Testing Firestore write...', 'info');
+                const testData = {
+                    testField: 'Test value',
+                    timestamp: serverTimestamp(),
+                    userId: currentTestUser.uid
+                };
+
+                await setDoc(doc(db, 'users', currentTestUser.uid), testData, { merge: true });
+                
+                setStatus('firestoreStatus', 'success', 'Write OK');
+                showResult('firestoreResult', 
+                    `✅ Document written successfully!\n` +
+                    JSON.stringify(testData, null, 2)
+                );
+                log('✅ Firestore write successful', 'success');
+            } catch (error) {
+                setStatus('firestoreStatus', 'error', 'Failed');
+                showResult('firestoreResult', `❌ Write failed: ${error.message}`);
+                log(`❌ Firestore write error: ${error.message}`, 'error');
+            }
+        }
+
+        window.runSubmissionTest = async function() {
+            if (!currentTestUser) {
+                showResult('firestoreResult', '❌ Please login first');
+                log('Submission test failed: No user logged in', 'error');
+                return;
+            }
+
+            try {
+                log('Creating test submission...', 'info');
+                const submissionId = `test-${Date.now()}`;
+                const submission = {
+                    userId: currentTestUser.uid,
+                    userName: document.getElementById('testName').value,
+                    email: currentTestUser.email,
+                    companyId: 'test-company',
+                    status: 'pending',
+                    ppeItems: ['hardhat', 'vest', 'gloves'],
+                    createdAt: serverTimestamp(),
+                    location: 'Test Site'
+                };
+
+                await setDoc(doc(db, 'submissions', submissionId), submission);
+                
+                setStatus('firestoreStatus', 'success', 'Created');
+                showResult('firestoreResult', 
+                    `✅ Submission created successfully!\n` +
+                    `ID: ${submissionId}\n` +
+                    JSON.stringify(submission, null, 2)
+                );
+                log(`✅ Submission created: ${submissionId}`, 'success');
+            } catch (error) {
+                setStatus('firestoreStatus', 'error', 'Failed');
+                showResult('firestoreResult', `❌ Submission failed: ${error.message}`);
+                log(`❌ Submission error: ${error.message}`, 'error');
+            }
+        }
+
+        // Storage Tests
+        window.runStorageUploadTest = async function() {
+            if (!currentTestUser) {
+                showResult('storageResult', '❌ Please login first');
+                log('Storage upload test failed: No user logged in', 'error');
+                return;
+            }
+
+            const fileInput = document.getElementById('testFile');
+            if (!fileInput.files[0]) {
+                showResult('storageResult', '❌ Please select a file first');
+                log('Storage upload test failed: No file selected', 'error');
+                return;
+            }
+
+            try {
+                log('Testing storage upload...', 'info');
+                const file = fileInput.files[0];
+                const fileName = `test-${Date.now()}-${file.name}`;
+                const storageRef = ref(storage, `ppe-photos/${currentTestUser.uid}/${fileName}`);
+                
+                const snapshot = await uploadBytes(storageRef, file);
+                const downloadURL = await getDownloadURL(snapshot.ref);
+                
+                setStatus('storageStatus', 'success', 'Upload OK');
+                showResult('storageResult', 
+                    `✅ File uploaded successfully!\n` +
+                    `Name: ${fileName}\n` +
+                    `Size: ${file.size} bytes\n` +
+                    `URL: ${downloadURL}`
+                );
+                log(`✅ Storage upload successful: ${fileName}`, 'success');
+            } catch (error) {
+                setStatus('storageStatus', 'error', 'Failed');
+                showResult('storageResult', `❌ Upload failed: ${error.message}`);
+                log(`❌ Storage upload error: ${error.message}`, 'error');
+            }
+        }
+
+        window.runStorageReadTest = async function() {
+            if (!currentTestUser) {
+                showResult('storageResult', '❌ Please login first');
+                log('Storage read test failed: No user logged in', 'error');
+                return;
+            }
+
+            try {
+                log('Listing storage files...', 'info');
+                const listRef = ref(storage, `ppe-photos/${currentTestUser.uid}`);
+                const result = await listAll(listRef);
+                
+                setStatus('storageStatus', 'success', 'Read OK');
+                showResult('storageResult', 
+                    `✅ Found ${result.items.length} files\n\n` +
+                    result.items.map(item => `📄 ${item.name}`).join('\n')
+                );
+                log(`✅ Storage read successful: ${result.items.length} files found`, 'success');
+            } catch (error) {
+                setStatus('storageStatus', 'error', 'Failed');
+                showResult('storageResult', `❌ Read failed: ${error.message}`);
+                log(`❌ Storage read error: ${error.message}`, 'error');
+            }
+        }
+
+        // Run all tests
+        window.runAllTests = async function() {
+            log('🚀 Starting complete test suite...', 'info');
+            
+            // Test 1: Register
+            await runRegisterTest();
+            await sleep(2000);
+            
+            // Test 2: Login (if registration failed)
+            if (!currentTestUser) {
+                await runLoginTest();
+                await sleep(2000);
+            }
+            
+            // Test 3: Firestore Read
+            await runFirestoreReadTest();
+            await sleep(1000);
+            
+            // Test 4: Firestore Write
+            await runFirestoreWriteTest();
+            await sleep(1000);
+            
+            // Test 5: Create Submission
+            await runSubmissionTest();
+            await sleep(1000);
+            
+            log('✅ Test suite completed!', 'success');
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            initFirebase();
+        });
+    </script>
+</body>
+</html>

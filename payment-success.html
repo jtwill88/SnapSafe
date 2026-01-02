@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - PPE Vault</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .success-icon svg {
+            stroke: white;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        h1 {
+            color: #1e293b;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        .credentials-box {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .credentials-box h2 {
+            color: #475569;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .credential-item {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .credential-label {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .credential-value {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            border: 2px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .company-code {
+            color: #2196F3;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        .copy-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .copy-btn:hover {
+            background: #1976D2;
+        }
+
+        .info-box {
+            background: #e0f2fe;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .info-box h3 {
+            color: #1e40af;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            color: #1e40af;
+            font-size: 14px;
+            margin-left: 20px;
+        }
+
+        .info-box li {
+            margin-bottom: 5px;
+        }
+
+        .btn-login {
+            display: inline-block;
+            padding: 16px 40px;
+            background: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-login:hover {
+            background: #1976D2;
+        }
+
+        .email-note {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+
+        <h1>Payment Successful!</h1>
+        <p class="subtitle">Your account has been created and is ready to use</p>
+
+        <div class="credentials-box">
+            <h2>Your Company Login Credentials</h2>
+            
+            <div class="credential-item">
+                <div class="credential-label">Company Code</div>
+                <div class="credential-value">
+                    <span class="company-code" id="companyCode">LOADING...</span>
+                    <button class="copy-btn" onclick="copyToClipboard('companyCode')">Copy</button>
+                </div>
+            </div>
+
+            <div class="credential-item">
+                <div class="credential-label">Admin Email</div>
+                <div class="credential-value">
+                    <span id="adminEmail">loading...</span>
+                    <button class="copy-btn" onclick="copyToClipboard('adminEmail')">Copy</button>
+                </div>
+            </div>
+
+            <div class="credential-item">
+                <div class="credential-label">Plan Details</div>
+                <div class="credential-value" style="display: block;">
+                    <div id="planDetails">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>📧 Important: Check Your Email</h3>
+            <ul>
+                <li>A confirmation email has been sent with your company code</li>
+                <li>Share the company code with your employees so they can create accounts</li>
+                <li>Each employee will use this code during registration</li>
+                <li>You can manage all settings from your admin dashboard</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="btn-login">Login to PPE Vault</a>
+
+        <p class="email-note">
+            Need help? Contact us at <strong>support@ppepro.io</strong>
+        </p>
+    </div>
+
+    <script>
+        const API_URL = window.location.hostname === 'localhost' 
+            ? 'http://localhost:3000' 
+            : 'https://your-production-domain.com'; // Update with your production domain
+
+        // Get session ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const sessionId = urlParams.get('session_id');
+
+        // Copy to clipboard function
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = element.nextElementSibling;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        // Load payment details from backend
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (!sessionId) {
+                alert('No session ID found');
+                window.location.href = 'home.html';
+                return;
+            }
+
+            try {
+                // Fetch session details from backend
+                const response = await fetch(`${API_URL}/api/checkout-session/${sessionId}`);
+                
+                if (!response.ok) {
+                    throw new Error('Failed to retrieve session details');
+                }
+
+                const session = await response.json();
+                const metadata = session.metadata;
+
+                // Generate company code (in production, this comes from the webhook)
+                // For now, generate it client-side - the webhook will store it in Firebase
+                const companyCode = generateCompanyCode();
+
+                // Display company information
+                document.getElementById('companyCode').textContent = companyCode;
+                document.getElementById('adminEmail').textContent = session.customerEmail;
+                
+                // Display plan details
+                const employeeCount = metadata.employeeCount;
+                const storageDuration = metadata.storageDuration;
+                const plan = metadata.plan;
+                
+                // Calculate price per employee
+                let pricePerEmployee;
+                if (plan === '90-day') {
+                    pricePerEmployee = 0.50;
+                } else if (plan === '1-year') {
+                    pricePerEmployee = 1.00;
+                } else {
+                    const years = parseInt(metadata.customYears) || 3;
+                    pricePerEmployee = 1.00 + ((years - 1) * 0.25);
+                }
+                
+                const monthlyTotal = (pricePerEmployee * employeeCount).toFixed(2);
+                
+                const planDetails = `
+                    <strong>${getPlanDisplayName(plan, metadata.customYears)}</strong><br>
+                    <small style="color: #64748b;">
+                        ${employeeCount} employees × $${pricePerEmployee.toFixed(2)}/mo = 
+                        <strong style="color: #2196F3;">$${monthlyTotal}/month</strong><br>
+                        Photo retention: ${storageDuration}
+                    </small>
+                `;
+                document.getElementById('planDetails').innerHTML = planDetails;
+
+                // Note: In production, the webhook has already stored the company in Firebase
+                // The company code shown here is for demonstration - in production you'd
+                // fetch the actual company code from your backend
+
+            } catch (error) {
+                console.error('Error loading payment details:', error);
+                alert('Error loading payment details. Please contact support.');
+            }
+        });
+
+        function getPlanDisplayName(plan, customYears) {
+            if (plan === '90-day') return '90-Day Storage Plan';
+            if (plan === '1-year') return '1-Year Storage Plan';
+            if (plan === 'custom') {
+                const years = customYears || 3;
+                return `Custom ${years}-Year Storage Plan`;
+            }
+            return 'Subscription Plan';
+        }
+
+        function generateCompanyCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 8; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+                if (i === 3) code += '-';
+            }
+            return code;
+        }
+    </script>
+</body>
+</html>

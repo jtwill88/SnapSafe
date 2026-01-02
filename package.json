@@ -1,0 +1,42 @@
+{
+  "name": "snapsafe",
+  "version": "1.0.0",
+  "description": "A comprehensive Progressive Web Application (PWA) for managing Personal Protective Equipment (PPE) compliance in workplace environments. Workers can submit PPE photos for verification, supervisors can review and approve/deny submissions, and administrators can export detailed audit logs for OSHA compliance and legal documentation.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "./build-ios.sh",
+    "sync": "npx cap sync ios",
+    "open": "npx cap open ios",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jtwill88/SnapSafe.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jtwill88/SnapSafe/issues"
+  },
+  "homepage": "https://github.com/jtwill88/SnapSafe#readme",
+  "dependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "firebase": "^12.7.0",
+    "firebase-admin": "^13.0.1",
+    "helmet": "^8.0.0",
+    "stripe": "^17.6.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

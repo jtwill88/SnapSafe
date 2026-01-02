@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2196F3">
+    <meta name="description" content="PPE Compliance and Safety Monitoring">
+    <title>PPE Vault - PPE Compliance</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon-192.svg">
+    <link rel="apple-touch-icon" href="icon-192.svg">
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="home-banner">
+            <div class="banner-content">
+                <h1 class="banner-title">PPE Vault</h1>
+                <div class="banner-icon">
+                    <svg viewBox="0 0 100 100" width="60" height="60" style="transform: scaleX(-1);">
+                        <!-- Hard hat cartoon facing right -->
+                        <ellipse cx="50" cy="70" rx="35" ry="8" fill="white" opacity="0.2"/>
+                        <path d="M 50 25 Q 30 25 20 45 L 20 60 Q 20 65 25 65 L 75 65 Q 80 65 80 60 L 80 45 Q 70 25 50 25 Z" fill="#001f3f" stroke="white" stroke-width="3.5"/>
+                        <rect x="15" y="60" width="70" height="8" rx="2" fill="#001f3f" stroke="white" stroke-width="3"/>
+                        <path d="M 35 35 Q 50 30 65 35" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="38" cy="45" r="2" fill="white"/>
+                        <circle cx="62" cy="45" r="2" fill="white"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="home-content">
+            <div class="login-form-home">
+                <button id="employeeBtn" class="btn-home btn-large">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Employee
+                </button>
+                <button id="employerBtn" class="btn-home btn-large">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                    </svg>
+                    Employer
+                </button>
+                
+                <button id="loadDemoBtn" class="btn-home btn-demo btn-large">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                    </svg>
+                    Load Demo
+                </button>
+                
+                <p class="app-description">PPE Compliance & Safety Monitoring</p>
+                
+                <div id="trustedCompanies" class="trusted-companies">
+                    <!-- Companies will be loaded by JavaScript -->
+                </div>
+                
+                <a href="/home.html" class="website-link">Visit our website</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Form Screen -->
+    <div id="loginFormScreen" class="screen">
+        <div class="home-banner">
+            <div class="banner-content">
+                <h1 class="banner-title">PPE Vault</h1>
+                <div class="banner-icon">
+                    <svg viewBox="0 0 100 100" width="60" height="60" style="transform: scaleX(-1);">
+                        <ellipse cx="50" cy="70" rx="35" ry="8" fill="white" opacity="0.2"/>
+                        <path d="M 50 25 Q 30 25 20 45 L 20 60 Q 20 65 25 65 L 75 65 Q 80 65 80 60 L 80 45 Q 70 25 50 25 Z" fill="#001f3f" stroke="white" stroke-width="3.5"/>
+                        <rect x="15" y="60" width="70" height="8" rx="2" fill="#001f3f" stroke="white" stroke-width="3"/>
+                        <path d="M 35 35 Q 50 30 65 35" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="38" cy="45" r="2" fill="white"/>
+                        <circle cx="62" cy="45" r="2" fill="white"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="home-content">
+            <div class="login-form-clean">
+                <h2 id="loginFormTitle" class="login-form-title">Employee Login</h2>
+                <p class="login-form-subtitle">Enter your credentials to continue</p>
+                
+                <!-- Error Message -->
+                <div id="loginErrorMessage" class="error-message" style="display: none;"></div>
+                
+                <!-- Success Message -->
+                <div id="loginSuccessMessage" class="success-message" style="display: none;">
+                    <svg class="success-checkmark" viewBox="0 0 52 52">
+                        <circle class="success-checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="success-checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                    <span>Login successful!</span>
+                </div>
+                
+                <div class="form-group-clean">
+                    <label for="loginUsername">Email</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        <input type="email" id="loginUsername" class="input-clean" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                
+                <div class="form-group-clean">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                        <input type="password" id="loginPassword" class="input-clean" placeholder="Enter password" required>
+                    </div>
+                </div>
+                
+                <div style="text-align: right; margin-top: -8px; margin-bottom: 16px;">
+                    <a href="#" id="forgotPasswordLink" class="forgot-password-link">Forgot password?</a>
+                </div>
+                
+                <button id="loginSubmitBtn" class="btn-home btn-large btn-with-loader" style="margin-top: 8px;">
+                    <span class="btn-text">Login</span>
+                    <span class="btn-loader" style="display: none;">
+                        <svg class="spinner" viewBox="0 0 50 50">
+                            <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                        </svg>
+                    </span>
+                </button>
+                
+                <button id="backToMainBtn" class="btn-home btn-large" style="margin-top: 12px; background: #f5f5f5; color: #666; border-color: #e0e0e0;">Back</button>
+                
+                <div id="employeeRegisterLink" style="text-align: center; margin: 16px 0; color: #999; font-size: 14px; display: none;">
+                    Don't have an account?<br>
+                    <a href="#" id="registerEmployeeLinkFromLogin" style="color: #2196F3; font-weight: 600; text-decoration: none;">Register as Employee</a>
+                </div>
+                
+                <div id="employerRegisterLink" style="text-align: center; margin: 16px 0; color: #999; font-size: 14px; display: none;">
+                    Don't have an account?<br>
+                    <a href="#" id="registerEmployerLinkFromLogin" style="color: #2196F3; font-weight: 600; text-decoration: none;">Register as Employer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Selection Screen -->
+    <div id="demoScreen" class="screen">
+        <div class="home-banner" style="background: #003366;">
+            <div class="banner-content">
+                <h1 class="banner-title">PPE Vault</h1>
+                <div class="banner-icon">
+                    <svg viewBox="0 0 100 100" width="60" height="60" style="transform: scaleX(-1);">
+                        <ellipse cx="50" cy="70" rx="35" ry="8" fill="white" opacity="0.2"/>
+                        <path d="M 50 25 Q 30 25 20 45 L 20 60 Q 20 65 25 65 L 75 65 Q 80 65 80 60 L 80 45 Q 70 25 50 25 Z" fill="#001f3f" stroke="white" stroke-width="3.5"/>
+                        <rect x="15" y="60" width="70" height="8" rx="2" fill="#001f3f" stroke="white" stroke-width="3"/>
+                        <path d="M 35 35 Q 50 30 65 35" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="38" cy="45" r="2" fill="white"/>
+                        <circle cx="62" cy="45" r="2" fill="white"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="home-content">
+            <div class="login-form-clean">
+                <h2 class="login-form-title" style="color: #003366;">Demo Mode</h2>
+                <p class="login-form-subtitle">Select a role to explore the app with sample data</p>
+                
+                <button id="demoEmployeeBtn" class="btn-home btn-large">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Demo as Employee
+                </button>
+                <button id="demoSupervisorBtn" class="btn-home btn-large">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                    </svg>
+                    Demo as Employer
+                </button>
+                
+                <button id="backToLoginBtn" class="btn-home btn-large" style="margin-top: 12px; background: #f5f5f5; color: #666; border-color: #e0e0e0;">
+                    Back to Login
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Registration Screen -->
+    <div id="registerEmployeeScreen" class="screen">
+        <div class="home-banner">
+            <div class="banner-content">
+                <h1 class="banner-title">PPE Vault</h1>
+                <div class="banner-icon">
+                    <svg viewBox="0 0 100 100" width="60" height="60" style="transform: scaleX(-1);">
+                        <ellipse cx="50" cy="70" rx="35" ry="8" fill="white" opacity="0.2"/>
+                        <path d="M 50 25 Q 30 25 20 45 L 20 60 Q 20 65 25 65 L 75 65 Q 80 65 80 60 L 80 45 Q 70 25 50 25 Z" fill="#001f3f" stroke="white" stroke-width="3.5"/>
+                        <rect x="15" y="60" width="70" height="8" rx="2" fill="#001f3f" stroke="white" stroke-width="3"/>
+                        <path d="M 35 35 Q 50 30 65 35" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="38" cy="45" r="2" fill="white"/>
+                        <circle cx="62" cy="45" r="2" fill="white"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="home-content">
+            <div class="login-form-clean">
+                <h2 class="login-form-title">Employee Registration</h2>
+                <p class="login-form-subtitle">Create your employee account using the codes sent to you</p>
+                
+                <div class="form-group-clean">
+                    <label>Company Code</label>
+                    <input type="text" id="regEmployeeCompanyCode" class="input-clean" placeholder="Enter company code (e.g., ABCD-1234)" required style="text-transform: uppercase;">
+                    <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Your employer's company code</p>
+                </div>
+                
+                <div class="form-group-clean">
+                    <label>Employee Code</label>
+                    <input type="text" id="regEmployeeCode" class="input-clean" placeholder="Enter employee code (e.g., EMP-XYZ789)" required style="text-transform: uppercase;">
+                    <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Your unique employee code</p>
+                </div>
+                
+                <div class="form-group-clean">
+                    <label>Full Name</label>
+                    <input type="text" id="regEmployeeName" class="input-clean" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group-clean">
+                    <label>Email</label>
+                    <input type="email" id="regEmployeeEmail" class="input-clean" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group-clean">
+                    <label>Password</label>
+                    <input type="password" id="regEmployeePassword" class="input-clean" placeholder="Choose a password (min. 6 characters)" required>
+                </div>
+                
+                <button id="registerEmployeeSubmitBtn" class="btn-home btn-large" style="margin-top: 24px;">Register</button>
+                <button id="backToLoginFromRegEmployee" class="btn-home btn-large" style="margin-top: 12px; background: #f5f5f5; color: #666; border-color: #e0e0e0;">Back to Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employer Registration Screen -->
+    <div id="registerEmployerScreen" class="screen">
+        <div class="home-banner">
+            <div class="banner-content">
+                <h1 class="banner-title">PPE Vault</h1>
+                <div class="banner-icon">
+                    <svg viewBox="0 0 100 100" width="60" height="60" style="transform: scaleX(-1);">
+                        <ellipse cx="50" cy="70" rx="35" ry="8" fill="white" opacity="0.2"/>
+                        <path d="M 50 25 Q 30 25 20 45 L 20 60 Q 20 65 25 65 L 75 65 Q 80 65 80 60 L 80 45 Q 70 25 50 25 Z" fill="#001f3f" stroke="white" stroke-width="3.5"/>
+                        <rect x="15" y="60" width="70" height="8" rx="2" fill="#001f3f" stroke="white" stroke-width="3"/>
+                        <path d="M 35 35 Q 50 30 65 35" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="38" cy="45" r="2" fill="white"/>
+                        <circle cx="62" cy="45" r="2" fill="white"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="home-content">
+            <div class="login-form-clean">
+                <h2 class="login-form-title">Employer Registration</h2>
+                <p class="login-form-subtitle">Create your supervisor account</p>
+                
+                <div class="form-group-clean">
+                    <label>Company Name</label>
+                    <input type="text" id="regEmployerCompany" class="input-clean" placeholder="Enter company name" required>
+                </div>
+                
+                <div class="form-group-clean">
+                    <label>Full Name</label>
+                    <input type="text" id="regEmployerName" class="input-clean" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group-clean">
+                    <label>Email</label>
+                    <input type="email" id="regEmployerEmail" class="input-clean" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group-clean">
+                    <label>Username</label>
+                    <input type="text" id="regEmployerUsername" class="input-clean" placeholder="Choose a username" required>
+                </div>
+                
+                <div class="form-group-clean">
+                    <label>Password</label>
+                    <input type="password" id="regEmployerPassword" class="input-clean" placeholder="Choose a password" required>
+                </div>
+                
+                <button id="registerEmployerSubmitBtn" class="btn-home btn-large" style="margin-top: 24px;">Register</button>
+                <button id="backToLoginFromRegEmployer" class="btn-home btn-large" style="margin-top: 12px; background: #f5f5f5; color: #666; border-color: #e0e0e0;">Back to Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Worker Screen -->
+    <div id="workerScreen" class="screen">
+        <div class="header">
+            <h2>PPE Check-In</h2>
+            <button id="logoutBtn" class="btn-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M16 17v-3H9v-4h7V7l5 5-5 5M14 2a2 2 0 012 2v2h-2V4H5v16h9v-2h2v2a2 2 0 01-2 2H5a2 2 0 01-2-2V4a2 2 0 012-2h9z"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="content">
+            <div class="user-info">
+                <span id="workerName">Worker</span>
+            </div>
+
+            <div class="form-group">
+                <label for="checkType">Shift Type</label>
+                <select id="checkType">
+                    <option value="check-in">Check-In (Start of Day)</option>
+                    <option value="check-out">Check-Out (End of Day)</option>
+                </select>
+            </div>
+
+            <div class="photo-workflow">
+                <div class="workflow-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="workflowProgress"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Step 1: Photograph each PPE item</p>
+                </div>
+
+                <div id="ppePhotoSection" class="ppe-photo-section">
+                    <!-- PPE items will be dynamically loaded here -->
+                </div>
+                
+                <!-- Live Camera Modal -->
+                <div id="cameraModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 10000;">
+                    <div style="position: relative; width: 100%; height: 100%;">
+                        <!-- Camera stream -->
+                        <video id="cameraStream" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+                        
+                        <!-- Camera overlay guide -->
+                        <div id="cameraOverlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+                            <!-- Guide frame -->
+                            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80%; max-width: 400px; height: 60%; border: 3px dashed #4CAF50; border-radius: 16px; background: rgba(76, 175, 80, 0.1);"></div>
+                            
+                            <!-- Instructions -->
+                            <div id="cameraInstructions" style="position: absolute; top: 60px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); padding: 16px 24px; border-radius: 12px; color: white; text-align: center; max-width: 90%;">
+                                <div style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Position the item in frame</div>
+                                <div id="cameraItemName" style="font-size: 14px; color: #4CAF50;"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Camera controls -->
+                        <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 24px; display: flex; justify-content: center; gap: 16px; background: linear-gradient(transparent, rgba(0,0,0,0.8));">
+                            <button id="cancelCameraBtn" class="btn" style="background: #f44336; min-width: 120px; padding: 16px;">
+                                <svg viewBox="0 0 24 24" width="20" height="20" style="fill: white; vertical-align: middle; margin-right: 8px;">
+                                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                                </svg>
+                                Cancel
+                            </button>
+                            <button id="captureBtn" class="btn" style="background: #4CAF50; min-width: 120px; padding: 16px 24px; font-size: 16px;">
+                                <svg viewBox="0 0 24 24" width="24" height="24" style="fill: white; vertical-align: middle; margin-right: 8px;">
+                                    <circle cx="12" cy="12" r="3.2"/>
+                                    <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                                </svg>
+                                Capture
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-info-display">
+                <span id="aiStatusText" style="color: #003366; font-size: 14px; font-weight: 500;">AI Detection: Loading...</span>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Additional Notes (optional)</label>
+                <textarea id="notes" placeholder="Enter any additional notes..." rows="3"></textarea>
+            </div>
+
+            <div class="acknowledgement-section" id="acknowledgementSection">
+                <div class="acknowledgement-box">
+                    <label class="acknowledgement-label">
+                        <input type="checkbox" id="acknowledgementCheckbox" class="acknowledgement-checkbox">
+                        <span class="acknowledgement-text">
+                            <strong>I acknowledge that I have been trained in the company's Personal Protective Equipment (PPE) requirements and understand all related safety procedures. I agree to wear the required PPE correctly and consistently throughout my shift and during all work activities. I further confirm that any images or documentation I submit accurately represent the PPE I was wearing at the time the image was taken and throughout the remainder of the shift.</strong>
+                        </span>
+                    </label>
+                    
+                    <div class="signature-section" id="signatureSection" style="margin-top: 20px; padding-top: 16px; border-top: 2px solid #e0e0e0;">
+                        <label style="font-weight: 700; color: #003366; display: block; margin-bottom: 4px; font-size: 15px;">
+                            Employee Signature Required:
+                        </label>
+                        <p style="font-size: 12px; color: #666; margin-bottom: 12px;">Sign here with your finger or mouse</p>
+                        <canvas id="signatureCanvas" class="signature-canvas"></canvas>
+                        <div style="display: flex; gap: 8px; margin-top: 8px; align-items: center;">
+                            <button id="clearSignatureBtn" class="btn-signature" type="button">Clear Signature</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="submitBtn" class="btn btn-success btn-large" disabled>Submit PPE Check</button>
+
+            <div class="history-section">
+                <h3>My Submissions</h3>
+                <div id="workerHistory" class="submission-history"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supervisor Screen -->
+    <div id="supervisorScreen" class="screen">
+        <div class="header">
+            <h2>Employer Dashboard</h2>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <button id="openWebsiteBtn" class="btn-icon" title="Open Web Version" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 8px; padding: 8px 16px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
+                        <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
+                    </svg>
+                    <span>Web Version</span>
+                </button>
+                <button id="supervisorLogoutBtn" class="btn-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M16 17v-3H9v-4h7V7l5 5-5 5M14 2a2 2 0 012 2v2h-2V4H5v16h9v-2h2v2a2 2 0 01-2 2H5a2 2 0 01-2-2V4a2 2 0 012-2h9z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="supervisor-info">
+                <span id="supervisorName">Employer</span>
+            </div>
+
+            <!-- Supervisor Task Cards -->
+            <div class="admin-task-grid">
+                <div class="admin-task-card" onclick="app.showSupervisorTab('configuration')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Configuration</h3>
+                        <p>Manage sites, PPE requirements, and employees</p>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+
+                <div class="admin-task-card" onclick="app.showSupervisorTab('pending')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Pending Tasks</h3>
+                        <p>Approve or deny employee check-ins</p>
+                        <div style="margin-top: 8px; font-size: 20px; font-weight: 700; color: #ff6b6b;" id="taskPendingCount">0</div>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+
+                <div class="admin-task-card" onclick="app.showSupervisorTab('today')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Today's Activity</h3>
+                        <p>View all check-ins for today</p>
+                        <div style="margin-top: 8px; font-size: 20px; font-weight: 700; color: #4facfe;" id="taskTodayCount">0</div>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+
+                <div class="admin-task-card" onclick="app.showSupervisorTab('history')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>History & Reports</h3>
+                        <p>View past submissions and trends</p>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+
+                <div class="admin-task-card" onclick="app.showSupervisorTab('analytics')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M22,21H2V3H4V19H6V10H10V19H12V6H16V19H18V14H22V21Z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Analytics</h3>
+                        <p>View compliance trends and insights</p>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+
+                <div class="admin-task-card" onclick="app.showSupervisorTab('alerts')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Alerts & Notifications</h3>
+                        <p>Manage your notification settings</p>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+            </div>
+
+            <!-- Configuration View -->
+            <div id="supervisorConfigView" style="display: none;">
+                <button class="btn btn-secondary" onclick="app.hideSupervisorDetail()" style="margin-bottom: 16px;">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    Back to Dashboard
+                </button>
+
+                <!-- Configuration Sections -->
+                <div class="config-accordion">
+                    <!-- Employees Section -->
+                    <div class="config-accordion-item">
+                        <div class="config-accordion-header" onclick="app.toggleConfigSection('employees')">
+                            <div class="config-header-left">
+                                <svg viewBox="0 0 24 24" width="24" height="24" class="config-icon">
+                                    <path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                                </svg>
+                                <div>
+                                    <h3 class="config-header-title">Employees</h3>
+                                    <p class="config-header-subtitle">Manage your team members</p>
+                                </div>
+                            </div>
+                            <svg viewBox="0 0 24 24" width="24" height="24" class="config-chevron">
+                                <path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                            </svg>
+                        </div>
+                        <div id="configEmployeesContent" class="config-accordion-content">
+                            <!-- Employee Sub-Tabs -->
+                            <div class="employee-sub-tabs">
+                                <!-- Current Employees Sub-Tab -->
+                                <div class="sub-tab-item">
+                                    <div class="sub-tab-header" onclick="app.toggleEmployeeSubTab('current')">
+                                        <span>Current Employees</span>
+                                        <svg viewBox="0 0 24 24" width="20" height="20" class="sub-tab-chevron">
+                                            <path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                                        </svg>
+                                    </div>
+                                    <div id="currentEmployeesContent" class="sub-tab-content">
+                                        <!-- Search Bar -->
+                                        <div class="employee-search-bar">
+                                            <svg viewBox="0 0 24 24" width="18" height="18" class="search-icon">
+                                                <path fill="currentColor" d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
+                                            </svg>
+                                            <input type="text" id="employeeSearchInput" class="search-input" placeholder="Search employees by name, email, or code...">
+                                        </div>
+                                        <!-- Employee List -->
+                                        <div id="employeesList" class="employees-list">
+                                            <!-- Employees will be loaded here -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- New Employee Sub-Tab -->
+                                <div class="sub-tab-item">
+                                    <div class="sub-tab-header" onclick="app.toggleEmployeeSubTab('new')">
+                                        <span>New Employee</span>
+                                        <svg viewBox="0 0 24 24" width="20" height="20" class="sub-tab-chevron">
+                                            <path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                                        </svg>
+                                    </div>
+                                    <div id="newEmployeeContent" class="sub-tab-content">
+                                        <div class="add-employee-section">
+                                            <div class="form-group-clean">
+                                                <label for="employeeName">Employee Name</label>
+                                                <input type="text" id="employeeName" class="input-clean" placeholder="John Smith">
+                                            </div>
+                                            
+                                            <div class="form-group-clean">
+                                                <label for="employeeCode">Employee Code</label>
+                                                <input type="text" id="employeeCode" class="input-clean" placeholder="e.g., EMP-1234" style="width: 100%;">
+                                                <button type="button" id="generateEmployeeCodeBtn" class="btn btn-secondary" style="width: 100%; margin-top: 8px; font-size: 13px;">
+                                                    <svg viewBox="0 0 24 24" width="16" height="16" style="margin-right: 4px;">
+                                                        <path fill="currentColor" d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                                                    </svg>
+                                                    Generate Code
+                                                </button>
+                                                <p style="font-size: 11px; color: #666; margin: 4px 0 0 0;">This code will be sent to the employee for registration</p>
+                                            </div>
+                                            
+                                            <div class="form-group-clean">
+                                                <label for="employeeEmail">Email Address</label>
+                                                <input type="email" id="employeeEmail" class="input-clean" placeholder="john@example.com">
+                                            </div>
+                                            
+                                            <div class="form-group-clean">
+                                                <label for="employeePhone">Phone Number</label>
+                                                <input type="tel" id="employeePhone" class="input-clean" placeholder="(555) 123-4567">
+                                            </div>
+                                            
+                                            <div class="form-group-clean">
+                                                <label for="employeeAssignSite">Assign to Site</label>
+                                                <select id="employeeAssignSite" class="input-clean">
+                                                    <option value="">Choose a site...</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <button id="inviteEmployeeBtn" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+                                                <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right: 6px;">
+                                                    <path fill="currentColor" d="M20 8l-8 5-8-5V6l8 5 8-5m0-2H4c-1.11 0-2 .89-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2z"/>
+                                                </svg>
+                                                Add Employee
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sites Section -->
+                    <div class="config-accordion-item">
+                        <div class="config-accordion-header" onclick="app.toggleConfigSection('sites')">
+                            <div class="config-header-left">
+                                <svg viewBox="0 0 24 24" width="24" height="24" class="config-icon">
+                                    <path fill="currentColor" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                </svg>
+                                <div>
+                                    <h3 class="config-header-title">Work Sites</h3>
+                                    <p class="config-header-subtitle">Manage locations where employees work</p>
+                                </div>
+                            </div>
+                            <svg viewBox="0 0 24 24" width="24" height="24" class="config-chevron">
+                                <path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                            </svg>
+                        </div>
+                        <div id="configSitesContent" class="config-accordion-content">
+                        <div class="form-group-clean">
+                            <label for="newSiteName">Site Name</label>
+                            <input type="text" id="newSiteName" class="input-clean" placeholder="e.g., Main Warehouse, Construction Site A">
+                        </div>
+                        
+                        <div class="form-group-clean">
+                            <label for="newSiteAddress">Address (Optional)</label>
+                            <input type="text" id="newSiteAddress" class="input-clean" placeholder="123 Main St, City, State">
+                        </div>
+                        
+                        <button id="addSiteBtn" class="btn btn-primary" style="margin-bottom: 24px;">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                            </svg>
+                            Add Site
+                        </button>
+                        
+                        <div id="sitesList" class="sites-list">
+                            <!-- Sites will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PPE Requirements Section -->
+                <div class="config-accordion-item">
+                    <div class="config-accordion-header" onclick="app.toggleConfigSection('ppe')">
+                        <div class="config-header-left">
+                            <svg viewBox="0 0 24 24" width="24" height="24" class="config-icon">
+                                <path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+                            </svg>
+                            <div>
+                                <h3 class="config-header-title">PPE Requirements</h3>
+                                <p class="config-header-subtitle">Configure required PPE for each site</p>
+                            </div>
+                        </div>
+                        <svg viewBox="0 0 24 24" width="24" height="24" class="config-chevron">
+                            <path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                        </svg>
+                    </div>
+                    <div id="configPPEContent" class="config-accordion-content">
+                        <div class="form-group-clean">
+                            <label for="ppeSelectSite">Select Site</label>
+                            <select id="ppeSelectSite" class="input-clean">
+                                <option value="">Choose a site...</option>
+                            </select>
+                        </div>
+                        
+                        <div id="ppeRequirementsSection" style="display: none;">
+                            <h4 style="margin-top: 20px; margin-bottom: 12px;">Standard PPE Options</h4>
+                            <div class="ppe-checkbox-grid">
+                                <label class="ppe-checkbox-item">
+                                    <input type="checkbox" value="Hard Hat" class="ppe-checkbox">
+                                    <span>Hard Hat</span>
+                                </label>
+                                <label class="ppe-checkbox-item">
+                                    <input type="checkbox" value="Safety Glasses" class="ppe-checkbox">
+                                    <span>Safety Glasses</span>
+                                </label>
+                                <label class="ppe-checkbox-item">
+                                    <input type="checkbox" value="High-Vis Vest" class="ppe-checkbox">
+                                    <span>High-Vis Vest</span>
+                                </label>
+                                <label class="ppe-checkbox-item">
+                                    <input type="checkbox" value="Steel Toe Boots" class="ppe-checkbox">
+                                    <span>Steel Toe Boots</span>
+                                </label>
+                                <label class="ppe-checkbox-item">
+                                    <input type="checkbox" value="Gloves" class="ppe-checkbox">
+                                    <span>Gloves</span>
+                                </label>
+                                <label class="ppe-checkbox-item">
+                                    <input type="checkbox" value="Ear Protection" class="ppe-checkbox">
+                                    <span>Ear Protection</span>
+                                </label>
+                                <label class="ppe-checkbox-item">
+                                    <input type="checkbox" value="Respirator" class="ppe-checkbox">
+                                    <span>Respirator</span>
+                                </label>
+                                <label class="ppe-checkbox-item">
+                                    <input type="checkbox" value="Face Shield" class="ppe-checkbox">
+                                    <span>Face Shield</span>
+                                </label>
+                                <label class="ppe-checkbox-item">
+                                    <input type="checkbox" value="Fall Protection" class="ppe-checkbox">
+                                    <span>Fall Protection</span>
+                                </label>
+                            </div>
+                            
+                            <h4 style="margin-top: 24px; margin-bottom: 12px;">Custom PPE Items</h4>
+                            <div class="form-group-clean">
+                                <input type="text" id="customPPEInput" class="input-clean" placeholder="Enter custom PPE item name">
+                            </div>
+                            <button id="addCustomPPEBtn" class="btn btn-secondary" style="margin-bottom: 16px;">
+                                <svg viewBox="0 0 24 24" width="18" height="18">
+                                    <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                                </svg>
+                                Add Custom PPE
+                            </button>
+                            
+                            <div id="customPPEList" class="custom-ppe-list"></div>
+                            
+                            <button id="savePPERequirementsBtn" class="btn btn-primary" style="margin-top: 20px;">
+                                Save PPE Requirements
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Detection Settings Section -->
+                <div class="config-accordion-item">
+                    <div class="config-accordion-header" onclick="app.toggleConfigSection('ai')">
+                        <div class="config-header-left">
+                            <svg viewBox="0 0 24 24" width="24" height="24" class="config-icon">
+                                <path fill="currentColor" d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,17V16H9V14H11V13H9V11H11V10H9V8H15V10H13V11H15V13H13V14H15V16H13V17H11Z"/>
+                            </svg>
+                            <div>
+                                <h3 class="config-header-title">AI Detection</h3>
+                                <p class="config-header-subtitle">Configure automatic PPE verification</p>
+                            </div>
+                        </div>
+                        <svg viewBox="0 0 24 24" width="24" height="24" class="config-chevron">
+                            <path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                        </svg>
+                    </div>
+                    <div id="configAIContent" class="config-accordion-content">
+                        <div class="ai-settings-container">
+                            <!-- AI Toggle -->
+                            <div class="ai-toggle-section">
+                                <div class="ai-toggle-header">
+                                    <div>
+                                        <h4 style="margin: 0; color: #333; font-size: 16px;">Enable AI Detection</h4>
+                                        <p style="margin: 4px 0 0 0; color: #666; font-size: 13px;">Automatically verify PPE compliance in employee photos</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="aiDetectionToggle" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- AI Settings (visible when enabled) -->
+                            <div id="aiSettingsDetails" class="ai-settings-details">
+                                <div class="ai-setting-item">
+                                    <div class="ai-setting-info">
+                                        <h5>Auto-flag suspicious photos</h5>
+                                        <p>Flag photos that appear to have missing or incorrect PPE</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="aiAutoFlagToggle" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="ai-setting-item">
+                                    <div class="ai-setting-info">
+                                        <h5>Confidence threshold</h5>
+                                        <p>Minimum confidence level for AI detection (higher = stricter)</p>
+                                    </div>
+                                    <select id="aiConfidenceLevel" class="input-clean" style="max-width: 200px;">
+                                        <option value="low">Low (60%)</option>
+                                        <option value="medium" selected>Medium (75%)</option>
+                                        <option value="high">High (90%)</option>
+                                    </select>
+                                </div>
+
+                                <div class="ai-setting-item">
+                                    <div class="ai-setting-info">
+                                        <h5>Require manual review</h5>
+                                        <p>All flagged items must be reviewed by supervisor before approval</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="aiRequireReviewToggle" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+
+                                <button id="saveAISettingsBtn" class="btn btn-primary" style="margin-top: 20px;">
+                                    Save AI Settings
+                                </button>
+                            </div>
+
+                            <!-- AI Disabled Message -->
+                            <div id="aiDisabledMessage" class="ai-disabled-message" style="display: none;">
+                                <svg viewBox="0 0 24 24" width="48" height="48" style="color: #999; margin-bottom: 12px;">
+                                    <path fill="currentColor" d="M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+                                </svg>
+                                <h4 style="margin: 0 0 8px 0; color: #666;">AI Detection Disabled</h4>
+                                <p style="margin: 0; color: #999; font-size: 14px;">All photos will require manual review by supervisors</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+            <!-- Detailed Views (Hidden by default) -->
+            <div id="supervisorDetailView" style="display: none;">
+                <button class="btn btn-secondary" onclick="app.hideSupervisorDetail()" style="margin-bottom: 16px;">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    Back to Dashboard
+                </button>
+
+                <div class="filter-section">
+                    <select id="filterStatus" class="filter-select">
+                        <option value="all">All Status</option>
+                        <option value="pending" selected>Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="denied">Denied</option>
+                        <option value="flagged">AI Flagged</option>
+                    </select>
+                    <select id="filterCheckType" class="filter-select">
+                        <option value="all">Both Check-In & Check-Out</option>
+                        <option value="check-in">Check-In Only</option>
+                        <option value="check-out">Check-Out Only</option>
+                    </select>
+                    <input type="date" id="filterDate" class="filter-input">
+                </div>
+
+                <div id="submissionList" class="submission-list"></div>
+            </div>
+
+            <!-- Admin Panel for Analytics and History -->
+            <div id="supervisorAdminPanel" style="display: none;">
+                <button class="btn btn-secondary" onclick="app.hideSupervisorDetail()" style="margin-bottom: 16px;">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    Back to Dashboard
+                </button>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+                    <div class="admin-task-card" data-tab="analytics" onclick="app.switchSupervisorTab('analytics')" style="cursor: pointer;">
+                        <div class="task-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                                <path d="M22,21H2V3H4V19H6V10H10V19H12V6H16V19H18V14H22V21Z"/>
+                            </svg>
+                        </div>
+                        <div class="task-content">
+                            <h3>Analytics</h3>
+                            <p>View compliance trends and insights</p>
+                        </div>
+                        <div class="task-arrow">→</div>
+                    </div>
+                    <div class="admin-task-card" data-tab="history" onclick="app.switchSupervisorTab('history')" style="cursor: pointer;">
+                        <div class="task-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                                <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+                            </svg>
+                        </div>
+                        <div class="task-content">
+                            <h3>History and Reports</h3>
+                            <p>Access historical data and OSHA exports</p>
+                        </div>
+                        <div class="task-arrow">→</div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab Content -->
+                <div class="tab-content active" id="supervisorAnalyticsTab">
+                    <div class="admin-section">
+                        <h3>Analytics Dashboard</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 24px;">Monitor compliance trends and insights across your organization</p>
+                        
+                        <div class="stats-grid" style="margin-bottom: 32px;">
+                            <div class="stat-card">
+                                <div class="stat-value" id="analyticsTotalCheckins">0</div>
+                                <div class="stat-label">Total Check-Ins</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="analyticsCompliance">100%</div>
+                                <div class="stat-label">Overall Compliance Rate</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="analyticsIssues">0</div>
+                                <div class="stat-label">Issues Flagged</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="analyticsActiveEmployees">0</div>
+                                <div class="stat-label">Active Employees</div>
+                            </div>
+                        </div>
+
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+                            <h4 style="margin-bottom: 16px;">Compliance Breakdown by Site</h4>
+                            <div id="siteComplianceBreakdown" style="margin-bottom: 16px;">
+                                <p style="color: var(--text-secondary); text-align: center;">Loading site data...</p>
+                            </div>
+                        </div>
+
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+                            <h4 style="margin-bottom: 16px;">Employee Compliance Rates</h4>
+                            <div id="employeeComplianceBreakdown" style="margin-bottom: 16px;">
+                                <p style="color: var(--text-secondary); text-align: center;">Loading employee data...</p>
+                            </div>
+                        </div>
+
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+                            <h4 style="margin-bottom: 16px;">Weekly Compliance Trends</h4>
+                            <div id="weeklyTrends" style="padding: 16px;">
+                                <div class="stats-grid" style="grid-template-columns: repeat(7, 1fr); gap: 12px;">
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Mon</div>
+                                        <div id="trendMon" style="font-size: 20px; font-weight: 700; color: #28a745;">-</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Tue</div>
+                                        <div id="trendTue" style="font-size: 20px; font-weight: 700; color: #28a745;">-</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Wed</div>
+                                        <div id="trendWed" style="font-size: 20px; font-weight: 700; color: #28a745;">-</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Thu</div>
+                                        <div id="trendThu" style="font-size: 20px; font-weight: 700; color: #28a745;">-</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Fri</div>
+                                        <div id="trendFri" style="font-size: 20px; font-weight: 700; color: #28a745;">-</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Sat</div>
+                                        <div id="trendSat" style="font-size: 20px; font-weight: 700; color: #28a745;">-</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Sun</div>
+                                        <div id="trendSun" style="font-size: 20px; font-weight: 700; color: #28a745;">-</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+                            <h4 style="margin-bottom: 16px;">Status Distribution</h4>
+                            <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+                                <div class="stat-card" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white;">
+                                    <div class="stat-value" id="analyticsApproved">0</div>
+                                    <div class="stat-label" style="color: rgba(255,255,255,0.9);">Approved</div>
+                                </div>
+                                <div class="stat-card" style="background: linear-gradient(135deg, #ffc107 0%, #ffdd57 100%); color: white;">
+                                    <div class="stat-value" id="analyticsPending">0</div>
+                                    <div class="stat-label" style="color: rgba(255,255,255,0.9);">Pending</div>
+                                </div>
+                                <div class="stat-card" style="background: linear-gradient(135deg, #fd7e14 0%, #ff9f40 100%); color: white;">
+                                    <div class="stat-value" id="analyticsFlagged">0</div>
+                                    <div class="stat-label" style="color: rgba(255,255,255,0.9);">Flagged</div>
+                                </div>
+                                <div class="stat-card" style="background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%); color: white;">
+                                    <div class="stat-value" id="analyticsDenied">0</div>
+                                    <div class="stat-label" style="color: rgba(255,255,255,0.9);">Denied</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Tab Content -->
+                <div class="tab-content" id="supervisorHistoryTab">
+                    <div class="admin-section">
+                        <h3>History and Reports</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 24px;">Access historical data and generate comprehensive compliance reports</p>
+                        
+                        <div class="stats-grid" style="margin-bottom: 32px;">
+                            <div class="stat-card">
+                                <div class="stat-value" id="historyTotalRecords">0</div>
+                                <div class="stat-label">Total Records</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="historyDateRange">-</div>
+                                <div class="stat-label">Date Range</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="historyExports">0</div>
+                                <div class="stat-label">Exports Generated</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="historyLastExport">Never</div>
+                                <div class="stat-label">Last Export</div>
+                            </div>
+                        </div>
+
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+                            <h4 style="margin-bottom: 16px;">Filter Records</h4>
+                            <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 14px;">Select filters to view and export specific compliance records</p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                                <div class="form-group-clean">
+                                    <label>Start Date</label>
+                                    <input type="date" id="historyStartDate" class="input-clean">
+                                </div>
+                                <div class="form-group-clean">
+                                    <label>End Date</label>
+                                    <input type="date" id="historyEndDate" class="input-clean">
+                                </div>
+                                <div class="form-group-clean">
+                                    <label>Filter by Site</label>
+                                    <select id="historySite" class="input-clean">
+                                        <option value="all">All Sites</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-clean">
+                                    <label>Filter by Employee</label>
+                                    <select id="historyEmployee" class="input-clean">
+                                        <option value="all">All Employees</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button id="filterHistoryBtn" class="btn btn-primary" style="width: 100%;">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
+                                </svg>
+                                Apply Filters
+                            </button>
+                        </div>
+
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+                            <h4 style="margin-bottom: 16px;">Filtered Records (<span id="filteredRecordsCount">0</span>)</h4>
+                            <div id="historyRecordsList" style="max-height: 500px; overflow-y: auto;">
+                                <p style="color: var(--text-secondary); text-align: center; padding: 40px;">Apply filters above to view records</p>
+                            </div>
+                        </div>
+
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+                            <h4 style="margin-bottom: 16px;">Generate Documentation PDF</h4>
+                            <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 14px;">Export filtered records as a comprehensive PDF report with all images and documentation</p>
+                            
+                            <div style="margin-bottom: 16px;">
+                                <label class="toggle-switch" style="margin-bottom: 8px;">
+                                    <input type="checkbox" id="includeImages" checked>
+                                    <span class="slider"></span>
+                                    <span class="label">Include All Submission Images</span>
+                                </label>
+                                <label class="toggle-switch" style="margin-bottom: 8px;">
+                                    <input type="checkbox" id="includeTimestamps" checked>
+                                    <span class="slider"></span>
+                                    <span class="label">Include Timestamps & Metadata</span>
+                                </label>
+                                <label class="toggle-switch" style="margin-bottom: 8px;">
+                                    <input type="checkbox" id="includeNotes" checked>
+                                    <span class="slider"></span>
+                                    <span class="label">Include Reviewer Notes</span>
+                                </label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="includeSignatures" checked>
+                                    <span class="slider"></span>
+                                    <span class="label">Include Employee Signatures</span>
+                                </label>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                                <div class="form-group-clean">
+                                    <label>Report Format</label>
+                                    <select id="historyReportType" class="input-clean">
+                                        <option value="osha-full">OSHA Full Compliance Report</option>
+                                        <option value="detailed">Detailed Submission Report</option>
+                                        <option value="summary">Summary Report</option>
+                                        <option value="site-specific">Site-Specific Report</option>
+                                        <option value="employee-specific">Employee-Specific Report</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-clean">
+                                    <label>Company Name (Optional)</label>
+                                    <input type="text" id="companyNameInput" class="input-clean" placeholder="Enter company name">
+                                </div>
+                            </div>
+
+                            <button id="generatePDFBtn" class="btn btn-success" style="width: 100%;">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6m4 18H6V4h7v5h5v11m-3-9v4h2l-3 3-3-3h2v-4h2z"/>
+                                </svg>
+                                Generate PDF Report with Images
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Review Submission</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" class="modal-image">
+                
+                <div class="submission-details">
+                    <p><strong>Worker:</strong> <span id="modalWorker"></span></p>
+                    <p><strong>Time:</strong> <span id="modalTime"></span></p>
+                    <p><strong>PPE Items:</strong> <span id="modalPPE"></span></p>
+                    <p><strong>AI Detection:</strong> <span id="modalAI"></span></p>
+                                        <p><strong>Notes:</strong> <span id="modalNotes"></span></p>
+                </div>
+
+                <div class="ai-results" id="aiResults" style="display: none;">
+                    <h4>AI Detection Results</h4>
+                    <div id="aiDetectionDetails"></div>
+                </div>
+
+                <textarea id="supervisorNotes" placeholder="Supervisor notes (required for denial)..." rows="3"></textarea>
+
+                <div class="modal-actions">
+                    <button id="approveBtn" class="btn btn-success">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                        </svg>
+                        Approve
+                    </button>
+                    <button id="denyBtn" class="btn btn-danger">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/>
+                        </svg>
+                        Deny
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Screen -->
+    <div id="adminScreen" class="screen">
+        <div class="header">
+            <h2>Admin Dashboard</h2>
+            <button id="adminLogoutBtn" class="btn-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M16 17v-3H9v-4h7V7l5 5-5 5M14 2a2 2 0 012 2v2h-2V4H5v16h9v-2h2v2a2 2 0 01-2 2H5a2 2 0 01-2-2V4a2 2 0 012-2h9z"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="content">
+            <div class="admin-info">
+                <span id="adminName">Administrator</span>
+                <div class="admin-actions">
+                    <button id="exportAllLogsBtn" class="btn btn-primary btn-sm">
+                        <svg viewBox="0 0 24 24" width="16" height="16">
+                            <path fill="currentColor" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6m4 18H6V4h7v5h5v11m-3-9v4h2l-3 3-3-3h2v-4h2z"/>
+                        </svg>
+                        Export Reports
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Task Cards -->
+            <div class="admin-task-grid">
+                <div class="admin-task-card" onclick="app.showAdminTab('sites')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 18c-4.41 0-8-3.59-8-8V8.3l8-3.99 8 3.99V12c0 4.41-3.59 8-8 8z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Configure Sites</h3>
+                        <p>Manage work locations and site-specific settings</p>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+
+                <div class="admin-task-card" onclick="app.showAdminTab('employees')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Manage Employees</h3>
+                        <p>Add, edit, and assign employees to sites</p>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+
+                <div class="admin-task-card" onclick="app.showAdminTab('ppe')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Configure PPE Requirements</h3>
+                        <p>Set required safety equipment per site/role</p>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+
+                <div class="admin-task-card" onclick="app.showAdminTab('messages')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Customize Messages</h3>
+                        <p>Edit acknowledgement statements and alerts</p>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+
+                <div class="admin-task-card" onclick="app.showAdminTab('schedules')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Manage Schedules</h3>
+                        <p>Set shift times and check-in requirements</p>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+
+                <div class="admin-task-card" onclick="app.showAdminTab('notifications')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Notification Settings</h3>
+                        <p>Configure alerts for supervisors and admins</p>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+
+                <div class="admin-task-card" onclick="app.showAdminTab('submissions')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Review Submissions</h3>
+                        <p>View and manage all employee check-ins</p>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+
+                <div class="admin-task-card" onclick="app.showAdminTab('reports')">
+                    <div class="task-icon" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                    </div>
+                    <div class="task-content">
+                        <h3>Analytics & Reports</h3>
+                        <p>View compliance trends and export data</p>
+                    </div>
+                    <div class="task-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="admin-tabs" style="display: none;">
+                <button class="tab-btn active" data-tab="overview">Overview</button>
+                <button class="tab-btn" data-tab="sites">Sites</button>
+                <button class="tab-btn" data-tab="employees">Employees</button>
+                <button class="tab-btn" data-tab="ppe">PPE Config</button>
+                <button class="tab-btn" data-tab="messages">Messages</button>
+                <button class="tab-btn" data-tab="schedules">Schedules</button>
+                <button class="tab-btn" data-tab="notifications">Alerts & Notifications</button>
+                <button class="tab-btn" data-tab="submissions">Submissions</button>
+                <button class="tab-btn" data-tab="analytics">Analytics</button>
+                <button class="tab-btn" data-tab="history">History and Reports</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overviewTab" style="display: none;">
+                <!-- This is now handled by task cards -->
+            </div>
+
+            <!-- Sites Tab -->
+            <div class="tab-content" id="sitesTab">
+                <div class="admin-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div>
+                            <h3>Work Sites</h3>
+                            <p style="color: var(--text-secondary); margin-top: 4px;">Manage your company's work locations</p>
+                        </div>
+                        <button id="addSiteBtn" class="btn btn-success">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                            </svg>
+                            Add Site
+                        </button>
+                    </div>
+                    <div id="sitesList" class="sites-list"></div>
+                </div>
+            </div>
+
+            <!-- Employees Tab -->
+            <div class="tab-content" id="employeesTab">
+                <div class="admin-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div>
+                            <h3>Employee Management</h3>
+                            <p style="color: var(--text-secondary); margin-top: 4px;">Add and manage employee accounts</p>
+                        </div>
+                        <button id="addEmployeeBtn" class="btn btn-success">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                            </svg>
+                            Add Employee
+                        </button>
+                    </div>
+                    <div id="employeesList" class="employees-list"></div>
+                </div>
+            </div>
+
+            <!-- PPE Config Tab -->
+            <div class="tab-content" id="ppeTab">
+                <div class="admin-section">
+                    <h3>Required PPE Configuration</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">Select which PPE items workers must photograph and verify</p>
+                    
+                    <div class="ppe-config-list">
+                        <label class="ppe-config-item">
+                            <input type="checkbox" class="ppe-config-checkbox" value="hard-hat" checked>
+                            <div class="ppe-config-details">
+                                <span class="ppe-config-name">Hard Hat</span>
+                                <span class="ppe-config-desc">Protective headwear</span>
+                            </div>
+                        </label>
+                        <label class="ppe-config-item">
+                            <input type="checkbox" class="ppe-config-checkbox" value="safety-vest" checked>
+                            <div class="ppe-config-details">
+                                <span class="ppe-config-name">Safety Vest</span>
+                                <span class="ppe-config-desc">High-visibility vest</span>
+                            </div>
+                        </label>
+                        <label class="ppe-config-item">
+                            <input type="checkbox" class="ppe-config-checkbox" value="safety-glasses" checked>
+                            <div class="ppe-config-details">
+                                <span class="ppe-config-name">Safety Glasses</span>
+                                <span class="ppe-config-desc">Eye protection</span>
+                            </div>
+                        </label>
+                        <label class="ppe-config-item">
+                            <input type="checkbox" class="ppe-config-checkbox" value="gloves">
+                            <div class="ppe-config-details">
+                                <span class="ppe-config-name">Gloves</span>
+                                <span class="ppe-config-desc">Hand protection</span>
+                            </div>
+                        </label>
+                        <label class="ppe-config-item">
+                            <input type="checkbox" class="ppe-config-checkbox" value="safety-boots">
+                            <div class="ppe-config-details">
+                                <span class="ppe-config-name">Safety Boots</span>
+                                <span class="ppe-config-desc">Steel-toe footwear</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="photo-views-config" style="margin-top: 24px; padding-top: 24px; border-top: 2px solid var(--border-color);">
+                        <h4 style="color: #003366; margin-bottom: 12px;">Required Photo Views</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 14px;">Configure up to 9 photo views that employees must capture (e.g., Front, Side, Back, Harness Connection, etc.)</p>
+                        
+                        <div id="photoViewsList" style="display: grid; gap: 12px; margin-bottom: 16px;">
+                            <!-- Photo view configuration items will be added here -->
+                 Messages Tab -->
+            <div class="tab-content" id="messagesTab">
+                <div class="admin-section">
+                    <h3>Customize Messages</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">Customize the messages and statements shown to employees</p>
+                    
+                    <div style="margin-bottom: 32px;">
+                        <h4 style="color: #003366; margin-bottom: 12px;">Acknowledgement Statement</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 12px; font-size: 14px;">This statement must be acknowledged by employees before submitting their PPE check-in</p>
+                        <textarea id="acknowledgementTextConfig" rows="6" style="width: 100%; padding: 12px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 14px; font-family: inherit; resize: vertical;" placeholder="Enter the acknowledgement statement..."></textarea>
+                    </div>
+
+                    <div style="margin-bottom: 32px;">
+                        <h4 style="color: #003366; margin-bottom: 12px;">Welcome Message</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 12px; font-size: 14px;">Shown to employees when they log in</p>
+                        <textarea id="welcomeMessage" rows="3" style="width: 100%; padding: 12px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 14px; font-family: inherit; resize: vertical;" placeholder="Welcome! Please complete your PPE check-in..."></textarea>
+                    </div>
+
+                    <div style="margin-bottom: 32px;">
+                        <h4 style="color: #003366; margin-bottom: 12px;">Non-Compliance Alert Message</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 12px; font-size: 14px;">Sent to supervisors when an issue is detected</p>
+                        <textarea id="alertMessage" rows="3" style="width: 100%; padding: 12px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 14px; font-family: inherit; resize: vertical;" placeholder="Alert: PPE compliance issue detected..."></textarea>
+                    </div>
+
+                    <button id="saveMessagesBtn" class="btn btn-success" style="width: 100%;">Save All Messages</button>
+                </div>
+            </div>
+
+            <!-- Schedules Tab -->
+            <div class="tab-content" id="schedulesTab">
+                <div class="admin-section">
+                    <h3>Shift Schedules</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">Configure check-in times and shift requirements</p>
+                    
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+                        <label class="toggle-switch" style="margin-bottom: 16px;">
+                            <input type="checkbox" id="requireCheckInTime">
+                            <span class="slider"></span>
+                            <span class="label">Require Check-In Within Specific Times</span>
+                        </label>
+
+                        <div id="checkInTimeSettings" style="display: none; margin-top: 20px; padding-top: 20px; border-top: 2px solid #e0e0e0;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group-clean">
+                                    <label>Check-In Window Start</label>
+                                    <input type="time" id="checkInStart" class="input-clean" value="06:00">
+                                </div>
+                                <div class="form-group-clean">
+                                    <label>Check-In Window End</label>
+                                    <input type="time" id="checkInEnd" class="input-clean" value="09:00">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+                        <label class="toggle-switch" style="margin-bottom: 16px;">
+                            <input type="checkbox" id="requireCheckOutTime">
+                            <span class="slider"></span>
+                            <span class="label">Require Check-Out Within Specific Times</span>
+                        </label>
+
+                        <div id="checkOutTimeSettings" style="display: none; margin-top: 20px; padding-top: 20px; border-top: 2px solid #e0e0e0;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group-clean">
+                                    <label>Check-Out Window Start</label>
+                                    <input type="time" id="checkOutStart" class="input-clean" value="16:00">
+                                </div>
+                                <div class="form-group-clean">
+                                    <label>Check-Out Window End</label>
+                                    <input type="time" id="checkOutEnd" class="input-clean" value="19:00">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="saveSchedulesBtn" class="btn btn-success" style="width: 100%; margin-top: 24px;">Save Schedule Settings</button>
+                </div>
+            </div>
+
+            <!-- Notifications Tab -->
+            <div class="tab-content" id="notificationsTab">
+                <div class="admin-section">
+                    <h3>Notification Settings</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">Configure when and how supervisors receive alerts</p>
+                    
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 16px;">
+                        <h4 style="margin-bottom: 16px;">Alert Triggers</h4>
+                        <label class="toggle-switch" style="margin-bottom: 12px;">
+                            <input type="checkbox" id="notifyMissedCheckIn" checked>
+                            <span class="slider"></span>
+                            <span class="label">Missed Check-In</span>
+                        </label>
+                        <label class="toggle-switch" style="margin-bottom: 12px;">
+                            <input type="checkbox" id="notifyAIFailure" checked>
+                            <span class="slider"></span>
+                            <span class="label">AI Detection Failure</span>
+                        </label>
+                        <label class="toggle-switch" style="margin-bottom: 12px;">
+                            <input type="checkbox" id="notifyIncompleteSubmission" checked>
+                            <span class="slider"></span>
+                            <span class="label">Incomplete Submission</span>
+                        </label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifyDailyReport">
+                            <span class="slider"></span>
+                            <span class="label">Daily Summary Report (8 PM)</span>
+                        </label>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+                        <h4 style="margin-bottom: 16px;">Notification Recipients</h4>
+                        <div id="notificationRecipientsList"></div>
+                        <button id="addRecipientBtn" class="btn btn-secondary" style="width: 100%; margin-top: 12px;">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                            </svg>
+                            Add Recipient
+                        </button>
+                    </div>
+
+                    <button id="saveNotificationsBtn" class="btn btn-success" style="width: 100%; margin-top: 24px;">Save Notification Settings</button>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div class="tab-content" id="analyticsTab">
+                <div class="admin-section">
+                    <h3>Analytics Dashboard</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">Monitor compliance trends and insights across your organization</p>
+                    
+                    <div class="stats-grid" style="margin-bottom: 32px;">
+                        <div class="stat-card">
+                            <div class="stat-value" id="analyticsTotalCheckins">0</div>
+                            <div class="stat-label">Total Check-Ins</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="analyticsCompliance">100%</div>
+                            <div class="stat-label">Avg Compliance</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="analyticsIssues">0</div>
+                            <div class="stat-label">Issues Flagged</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="analyticsActiveEmployees">0</div>
+                            <div class="stat-label">Active Employees</div>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+                        <h4 style="margin-bottom: 16px;">Compliance Trends</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">View compliance rates over time by site and employee</p>
+                        <div style="height: 300px; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 1px solid #dee2e6;">
+                            <p style="color: var(--text-secondary);">Chart visualization coming soon</p>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+                        <h4 style="margin-bottom: 16px;">Export Report</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                            <div class="form-group-clean">
+                                <label>Start Date</label>
+                                <input type="date" id="reportStartDate" class="input-clean">
+                            </div>
+                            <div class="form-group-clean">
+                                <label>End Date</label>
+                                <input type="date" id="reportEndDate" class="input-clean">
+                            </div>
+                            <div class="form-group-clean">
+                                <label>Format</label>
+                                <select id="reportFormat" class="input-clean">
+                                    <option value="pdf">PDF</option>
+                                    <option value="csv">CSV</option>
+                                    <option value="excel">Excel</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button id="generateReportBtn" class="btn btn-primary" style="width: 100%;">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="currentColor" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6m4 18H6V4h7v5h5v11m-3-9v4h2l-3 3-3-3h2v-4h2z"/>
+                            </svg>
+                            Generate Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History and Reports Tab -->
+            <div class="tab-content" id="historyTab">
+                <div class="admin-section">
+                    <h3>History and Reports</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">Access historical data and generate comprehensive compliance reports</p>
+                    
+                    <div class="stats-grid" style="margin-bottom: 32px;">
+                        <div class="stat-card">
+                            <div class="stat-value" id="historyTotalRecords">0</div>
+                            <div class="stat-label">Total Records</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="historyDateRange">-</div>
+                            <div class="stat-label">Date Range</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="historyExports">0</div>
+                            <div class="stat-label">Exports Generated</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="historyLastExport">Never</div>
+                            <div class="stat-label">Last Export</div>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+                        <h4 style="margin-bottom: 16px;">Compliance Summary</h4>
+                        <div id="complianceSummary" style="margin-bottom: 16px;">
+                            <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 16px;">
+                                <div class="stat-card">
+                                    <div class="stat-value" id="complianceRate">0%</div>
+                                    <div class="stat-label">Overall Compliance</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="totalSubmissions">0</div>
+                                    <div class="stat-label">Total Submissions</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="flaggedSubmissions">0</div>
+                                    <div class="stat-label">Flagged/Denied</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                            <div class="form-group-clean">
+                                <label>Filter by Site</label>
+                                <select id="complianceSiteFilter" class="input-clean">
+                                    <option value="all">All Sites</option>
+                                </select>
+                            </div>
+                            <div class="form-group-clean">
+                                <label>Filter by Employee</label>
+                                <select id="complianceEmployeeFilter" class="input-clean">
+                                    <option value="all">All Employees</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="complianceDetails" style="max-height: 300px; overflow-y: auto; background: white; border-radius: 8px; padding: 16px; border: 1px solid #dee2e6;">
+                            <p style="color: var(--text-secondary); text-align: center;">Select filters to view detailed compliance breakdown</p>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+                        <h4 style="margin-bottom: 16px;">Filter Historical Records</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                            <div class="form-group-clean">
+                                <label>Start Date</label>
+                                <input type="date" id="historyStartDate" class="input-clean">
+                            </div>
+                            <div class="form-group-clean">
+                                <label>End Date</label>
+                                <input type="date" id="historyEndDate" class="input-clean">
+                            </div>
+                            <div class="form-group-clean">
+                                <label>Employee</label>
+                                <select id="historyEmployee" class="input-clean">
+                                    <option value="all">All Employees</option>
+                                </select>
+                            </div>
+                            <div class="form-group-clean">
+                                <label>Site</label>
+                                <select id="historySite" class="input-clean">
+                                    <option value="all">All Sites</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button id="filterHistoryBtn" class="btn btn-primary" style="width: 100%;">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="currentColor" d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
+                            </svg>
+                            Filter Records
+                        </button>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+                        <h4 style="margin-bottom: 16px;">Historical Records</h4>
+                        <div id="historyRecordsList" style="max-height: 400px; overflow-y: auto;">
+                            <p style="color: var(--text-secondary); text-align: center; padding: 40px;">No records found. Apply filters to view historical data.</p>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+                        <h4 style="margin-bottom: 16px;">Export OSHA-Ready Documentation</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 14px;">Generate comprehensive OSHA-compliant reports with all submission images and compliance data</p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                            <div class="form-group-clean">
+                                <label>Report Type</label>
+                                <select id="historyReportType" class="input-clean">
+                                    <option value="osha-full">OSHA Full Compliance Report</option>
+                                    <option value="osha-summary">OSHA Summary Report</option>
+                                    <option value="osha-site">OSHA Site-Specific Report</option>
+                                    <option value="osha-employee">OSHA Employee Report</option>
+                                    <option value="osha-incident">OSHA Incident Report</option>
+                                    <option value="compliance">Compliance Summary</option>
+                                    <option value="detailed">Detailed Submissions</option>
+                                </select>
+                            </div>
+                            <div class="form-group-clean">
+                                <label>Date Range</label>
+                                <select id="historyReportPeriod" class="input-clean">
+                                    <option value="custom">Custom Range</option>
+                                    <option value="today">Today</option>
+                                    <option value="week">This Week</option>
+                                    <option value="month">This Month</option>
+                                    <option value="quarter">This Quarter</option>
+                                    <option value="year">This Year</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <label class="toggle-switch" style="margin-bottom: 8px;">
+                                <input type="checkbox" id="includeImages" checked>
+                                <span class="slider"></span>
+                                <span class="label">Include All Submission Images</span>
+                            </label>
+                            <label class="toggle-switch" style="margin-bottom: 8px;">
+                                <input type="checkbox" id="includeTimestamps" checked>
+                                <span class="slider"></span>
+                                <span class="label">Include Timestamps & Metadata</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="includeSignatures" checked>
+                                <span class="slider"></span>
+                                <span class="label">Include Employee Signatures</span>
+                            </label>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <button id="generateOSHAPDFBtn" class="btn btn-primary" style="width: 100%;">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6m4 18H6V4h7v5h5v11m-3-9v4h2l-3 3-3-3h2v-4h2z"/>
+                                </svg>
+                                Export PDF with Images
+                            </button>
+                            <button id="generateOSHAZipBtn" class="btn btn-success" style="width: 100%;">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M14,17H7V15H14M17,13H7V11H17M17,9H7V7H17M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3Z"/>
+                                </svg>
+                                Export ZIP Package
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                        <h4 style="color: #003366; margin-bottom: 12px;">Employee Acknowledgement Statement</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 12px; font-size: 14px;">Customize the acknowledgement statement that employees must agree to before submitting</p>
+                        <textarea id="acknowledgementTextConfig" rows="6" style="width: 100%; padding: 12px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 14px; font-family: inherit; resize: vertical;"></textarea>
+                    </div>
+
+                    <button id="savePPEConfigBtn" class="btn btn-success" style="width: 100%; margin-top: 20px;">Save Configuration</button>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div class="tab-content" id="usersTab">
+                <div class="admin-section">
+                    <h3>All Users</h3>
+                    <div id="usersList" class="users-list"></div>
+                </div>
+            </div>
+
+            <!-- Submissions Tab -->
+            <div class="tab-content" id="submissionsTab">
+                <div class="filter-section">
+                    <select id="adminFilterStatus" class="filter-select">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="denied">Denied</option>
+                    </select>
+                    <input type="date" id="adminFilterDate" class="filter-input">
+                </div>
+                <div id="adminSubmissionList" class="submission-list"></div>
+            </div>
+
+            <!-- Audit Log Tab -->
+            <div class="tab-content" id="auditTab">
+                <div class="filter-section">
+                    <select id="auditFilterAction" class="filter-select">
+                        <option value="all">All Actions</option>
+                        <option value="SUBMIT">Submissions</option>
+                        <option value="APPROVE">Approvals</option>
+                        <option value="DENY">Denials</option>
+                    </select>
+                    <input type="date" id="auditFilterDate" class="filter-input">
+                </div>
+                <div id="auditLogList" class="audit-log-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Firebase and App Scripts -->
+    <!-- Firebase initialization - MUST load first -->
+    <script>
+        console.log('🟢 Starting Firebase initialization...');
+        console.log('🔍 Current URL:', window.location.href);
+        window.firebaseInitialized = false;
+        window.firebaseError = null;
+    </script>
+    
+    <script type="module">
+        console.log('📦 Module script started...');
+        console.log('📍 Module loading from:', window.location.origin);
+        
+        (async () => {
+            try {
+                console.log('📥 Step 1: Importing Firebase config...');
+                console.log('📂 Config path: ./config/firebase-config.js');
+                
+                const firebaseConfigModule = await import('./config/firebase-config.js');
+                const firebaseConfig = firebaseConfigModule.default;
+                console.log('✅ Config loaded:', firebaseConfig.projectId);
+                
+                console.log('📥 Step 2: Importing Firebase service...');
+                console.log('📂 Service path: ./src/js/firebase-service.js');
+                
+                const firebaseServiceModule = await import('./src/js/firebase-service.js');
+                const firebaseService = firebaseServiceModule.default;
+                console.log('✅ Service loaded');
+                
+                console.log('🔥 Step 3: Initializing Firebase...');
+                const initialized = await firebaseService.initialize(firebaseConfig);
+                
+                if (initialized) {
+                    console.log('✅✅✅ Firebase initialized successfully! ✅✅✅');
+                    console.log('📦 Project ID:', firebaseConfig.projectId);
+                    console.log('🌐 Auth Domain:', firebaseConfig.authDomain);
+                    
+                    // Store reference globally
+                    window.firebaseService = firebaseService;
+                    window.firebaseConfig = firebaseConfig;
+                    window.firebaseInitialized = true;
+                    
+                    // Dispatch ready event
+                    window.dispatchEvent(new Event('firebaseReady'));
+                    console.log('🎉 Firebase is ready to use!');
+                } else {
+                    throw new Error('Firebase initialization returned false');
+                }
+            } catch (error) {
+                console.error('❌ Firebase initialization failed - App will work in offline mode');
+                console.error('Error:', error.message);
+                window.firebaseError = error.message;
+                window.firebaseInitialized = false;
+                // Don't show alert - allow app to continue working in offline/demo mode
+                console.log('ℹ️ App will function with local storage only');
+            }
+        })();
+    </script>
+    
+    <script src="src/js/firebase-integration.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

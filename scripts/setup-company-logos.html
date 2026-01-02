@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Company Logos - PPE Vault</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2196F3;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #1976D2;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        .status.success {
+            background: #E8F5E9;
+            color: #2E7D32;
+            border: 1px solid #4CAF50;
+        }
+        .status.error {
+            background: #FFEBEE;
+            color: #C62828;
+            border: 1px solid #F44336;
+        }
+        .status.info {
+            background: #E3F2FD;
+            color: #1565C0;
+            border: 1px solid #2196F3;
+        }
+        .company-list {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        .company-item {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .color-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏢 Setup Company Logos</h1>
+        <p>This tool will create sample company logos in your Firebase Firestore database.</p>
+        
+        <div class="company-list">
+            <h3>Sample Companies to Add:</h3>
+            <div class="company-item">
+                <div class="color-box" style="background: #2196F3;"></div>
+                <span><strong>BuildCorp</strong> - Construction & Infrastructure</span>
+            </div>
+            <div class="company-item">
+                <div class="color-box" style="background: #4CAF50;"></div>
+                <span><strong>SafeWorks</strong> - Safety Equipment & Training</span>
+            </div>
+            <div class="company-item">
+                <div class="color-box" style="background: #FF9800;"></div>
+                <span><strong>Industrial Pro</strong> - Manufacturing Solutions</span>
+            </div>
+            <div class="company-item">
+                <div class="color-box" style="background: #9C27B0;"></div>
+                <span><strong>MegaConstruct</strong> - Large Scale Construction</span>
+            </div>
+            <div class="company-item">
+                <div class="color-box" style="background: #F44336;"></div>
+                <span><strong>TechBuild</strong> - Smart Building Technology</span>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <button id="createBtn" onclick="createCompanyLogos()">Create Company Logos Collection</button>
+            <button id="clearBtn" onclick="clearCompanyLogos()" style="background: #F44336;">Clear All Companies</button>
+            <button id="viewBtn" onclick="viewCompanyLogos()" style="background: #4CAF50;">View Current Companies</button>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <div style="margin-top: 30px; padding: 15px; background: #FFF3E0; border-radius: 8px; border: 1px solid #FF9800;">
+            <h3 style="margin-top: 0;">📝 Note:</h3>
+            <p>To add actual company logo images:</p>
+            <ol>
+                <li>Upload logo images to Firebase Storage</li>
+                <li>Get the public URL for each image</li>
+                <li>Update the documents in Firestore with the <code>imageUrl</code> field</li>
+            </ol>
+            <p>Without images, colored badges with company initials will be shown.</p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script type="module">
+        import firebaseConfig from '../config/firebase-config.js';
+        
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        const db = firebase.firestore();
+
+        window.createCompanyLogos = async function() {
+            const btn = document.getElementById('createBtn');
+            const status = document.getElementById('status');
+            
+            btn.disabled = true;
+            status.className = 'status info';
+            status.style.display = 'block';
+            status.innerHTML = 'Creating company logos collection...';
+
+            const companies = [
+                { 
+                    name: 'BuildCorp', 
+                    color: '#2196F3',
+                    active: true,
+                    order: 1,
+                    description: 'Construction & Infrastructure'
+                },
+                { 
+                    name: 'SafeWorks', 
+                    color: '#4CAF50',
+                    active: true,
+                    order: 2,
+                    description: 'Safety Equipment & Training'
+                },
+                { 
+                    name: 'Industrial Pro', 
+                    color: '#FF9800',
+                    active: true,
+                    order: 3,
+                    description: 'Manufacturing Solutions'
+                },
+                { 
+                    name: 'MegaConstruct', 
+                    color: '#9C27B0',
+                    active: true,
+                    order: 4,
+                    description: 'Large Scale Construction'
+                },
+                { 
+                    name: 'TechBuild', 
+                    color: '#F44336',
+                    active: true,
+                    order: 5,
+                    description: 'Smart Building Technology'
+                }
+            ];
+
+            try {
+                const batch = db.batch();
+                
+                for (const company of companies) {
+                    const docRef = db.collection('companyLogos').doc();
+                    batch.set(docRef, {
+                        ...company,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                }
+
+                await batch.commit();
+
+                status.className = 'status success';
+                status.innerHTML = `
+                    ✅ Successfully created ${companies.length} company logos!<br>
+                    <small>The companies section will now appear on your app's home page.</small>
+                `;
+            } catch (error) {
+                status.className = 'status error';
+                status.innerHTML = `❌ Error: ${error.message}`;
+                console.error('Error creating companies:', error);
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.clearCompanyLogos = async function() {
+            if (!confirm('Are you sure you want to delete all company logos?')) {
+                return;
+            }
+
+            const btn = document.getElementById('clearBtn');
+            const status = document.getElementById('status');
+            
+            btn.disabled = true;
+            status.className = 'status info';
+            status.style.display = 'block';
+            status.innerHTML = 'Deleting company logos...';
+
+            try {
+                const snapshot = await db.collection('companyLogos').get();
+                const batch = db.batch();
+                
+                snapshot.docs.forEach(doc => {
+                    batch.delete(doc.ref);
+                });
+
+                await batch.commit();
+
+                status.className = 'status success';
+                status.innerHTML = `✅ Successfully deleted ${snapshot.size} company logos.`;
+            } catch (error) {
+                status.className = 'status error';
+                status.innerHTML = `❌ Error: ${error.message}`;
+                console.error('Error deleting companies:', error);
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.viewCompanyLogos = async function() {
+            const btn = document.getElementById('viewBtn');
+            const status = document.getElementById('status');
+            
+            btn.disabled = true;
+            status.className = 'status info';
+            status.style.display = 'block';
+            status.innerHTML = 'Loading companies...';
+
+            try {
+                const snapshot = await db.collection('companyLogos')
+                    .orderBy('order', 'asc')
+                    .get();
+
+                if (snapshot.empty) {
+                    status.className = 'status info';
+                    status.innerHTML = '📭 No companies found in database.';
+                } else {
+                    const companies = [];
+                    snapshot.forEach(doc => {
+                        companies.push({ id: doc.id, ...doc.data() });
+                    });
+
+                    status.className = 'status success';
+                    status.innerHTML = `
+                        <strong>Found ${companies.length} companies:</strong>
+                        <pre>${JSON.stringify(companies, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                status.className = 'status error';
+                status.innerHTML = `❌ Error: ${error.message}`;
+                console.error('Error fetching companies:', error);
+            } finally {
+                btn.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>

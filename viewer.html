@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2196F3">
+    <title>PPE Vault - Compliance Viewer</title>
+    <link rel="icon" type="image/svg+xml" href="icon-192.svg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+
+        .viewer-container {
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .viewer-header {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            padding: 24px 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .viewer-header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .viewer-header .subtitle {
+            opacity: 0.9;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .viewer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stats-grid {
+            display: contents;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .stat-card.blue {
+            border-left-color: #2196F3;
+        }
+
+        .stat-card.green {
+            border-left-color: #4CAF50;
+        }
+
+        .stat-card.orange {
+            border-left-color: #FF9800;
+        }
+
+        .stat-card.purple {
+            border-left-color: #9C27B0;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-card.blue .stat-icon {
+            background: #E3F2FD;
+            color: #2196F3;
+        }
+
+        .stat-card.green .stat-icon {
+            background: #E8F5E9;
+            color: #4CAF50;
+        }
+
+        .stat-card.orange .stat-icon {
+            background: #FFF3E0;
+            color: #FF9800;
+        }
+
+        .stat-card.purple .stat-icon {
+            background: #F3E5F5;
+            color: #9C27B0;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-change {
+            font-size: 12px;
+            margin-top: 8px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .stat-change.positive {
+            background: #E8F5E9;
+            color: #4CAF50;
+        }
+
+        .stat-change.negative {
+            background: #FFEBEE;
+            color: #f44336;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .content-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .submissions-container {
+            grid-column: 1 / -1;
+        }
+
+        .submission-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .submission-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-left: 4px solid #e0e0e0;
+            transition: all 0.2s;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .submission-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .submission-card.approved {
+            border-left-color: #4CAF50;
+        }
+
+        .submission-card.denied {
+            border-left-color: #f44336;
+        }
+
+        .submission-card.pending {
+            border-left-color: #FF9800;
+        }
+
+        .submission-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .submission-main {
+            flex: 1;
+        }
+
+        .submission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 16px;
+        }
+
+        .worker-info {
+            font-weight: 600;
+            font-size: 18px;
+            color: #1a1a1a;
+        }
+
+        .submission-time {
+            color: #999;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .submission-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge.approved {
+            background: #E8F5E9;
+            color: #4CAF50;
+        }
+
+        .status-badge.denied {
+            background: #FFEBEE;
+            color: #f44336;
+        }
+
+        .status-badge.pending {
+            background: #FFF3E0;
+            color: #FF9800;
+        }
+
+        .ppe-items {
+            margin: 12px 0;
+        }
+
+        .ppe-items-label {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .ppe-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ppe-tag {
+            background: #f5f7fa;
+            color: #1976D2;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid #e3f2fd;
+        }
+
+        .ai-results {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border: 1px solid #e9ecef;
+        }
+
+        .ai-results-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ai-score {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .ai-score.medium {
+            background: #FF9800;
+        }
+
+        .ai-score.low {
+            background: #f44336;
+        }
+
+        .ai-detection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .ai-detection-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            padding: 6px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .supervisor-notes {
+            background: #fff8e1;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 12px;
+            border-left: 3px solid #FFC107;
+        }
+
+        .notes-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+            font-size: 14px;
+        }
+
+        .notes-text {
+            color: #666;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .photo-preview {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .photo-preview img {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: 2px solid #e0e0e0;
+        }
+
+        .photo-preview img:hover {
+            transform: scale(1.05);
+            border-color: #2196F3;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1976D2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2196F3;
+            border: 2px solid #2196F3;
+        }
+
+        .btn-secondary:hover {
+            background: #e3f2fd;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 80px 20px;
+            color: #999;
+        }
+
+        .no-data-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .filter-btn:hover {
+            border-color: #2196F3;
+            color: #2196F3;
+        }
+
+        .filter-btn.active {
+            background: #2196F3;
+            color: white;
+            border-color: #2196F3;
+        }
+
+        .chart-container {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: #323232;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media print {
+            .header-actions,
+            .export-buttons,
+            .filter-controls {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .viewer-content {
+                padding: 20px;
+            }
+
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .submission-card {
+                grid-template-columns: 1fr;
+            }
+
+            .submission-avatar {
+                display: none;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="viewer-container">
+        <div class="viewer-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <svg viewBox="0 0 100 100" width="40" height="40" style="transform: scaleX(-1);">
+                        <path d="M 50 25 Q 30 25 20 45 L 20 60 Q 20 65 25 65 L 75 65 Q 80 65 80 60 L 80 45 Q 70 25 50 25 Z" fill="white"/>
+                        <rect x="15" y="60" width="70" height="8" rx="2" fill="white"/>
+                    </svg>
+                    <div>
+                        <h1>PPE Vault Employer Dashboard</h1>
+                        <div class="subtitle">Real-time PPE Compliance & Safety Monitoring</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="exportJSON()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z"/>
+                        </svg>
+                        Export JSON
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportCSV()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z"/>
+                        </svg>
+                        Export CSV
+                    </button>
+                    <button class="btn btn-primary" onclick="window.print()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/>
+                        </svg>
+                        Print
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="viewer-content">
+            <div class="dashboard-layout">
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Stats will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="content-panel submissions-container">
+                <div class="section-title">
+                    <span>Employee Submissions</span>
+                    <div class="filter-controls">
+                        <span class="filter-label">Filter:</span>
+                        <button class="filter-btn active" onclick="filterSubmissions('all')">All</button>
+                        <button class="filter-btn" onclick="filterSubmissions('approved')">Approved</button>
+                        <button class="filter-btn" onclick="filterSubmissions('pending')">Pending</button>
+                        <button class="filter-btn" onclick="filterSubmissions('denied')">Denied</button>
+                    </div>
+                </div>
+                <div class="submission-list" id="submissionList">
+                    <!-- Submissions will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let allSubmissions = [];
+        let currentFilter = 'all';
+
+        // Load data from URL or localStorage
+        function loadData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const dataParam = urlParams.get('data');
+            
+            if (dataParam) {
+                try {
+                    const decodedData = atob(dataParam);
+                    allSubmissions = JSON.parse(decodedData);
+                    showToast('Data loaded successfully', 'success');
+                } catch (e) {
+                    console.error('Failed to load data from URL:', e);
+                    showToast('Failed to load data from URL', 'error');
+                }
+            } else {
+                // Try loading from localStorage (for same-device viewing)
+                const localData = localStorage.getItem('snapSafeViewerData');
+                if (localData) {
+                    try {
+                        allSubmissions = JSON.parse(localData);
+                    } catch (e) {
+                        console.error('Failed to load data from localStorage:', e);
+                    }
+                }
+            }
+
+            if (allSubmissions.length === 0) {
+                showNoData();
+            } else {
+                renderStats();
+                renderSubmissions();
+            }
+        }
+
+        function renderStats() {
+            const total = allSubmissions.length;
+            const approved = allSubmissions.filter(s => s.status === 'approved').length;
+            const pending = allSubmissions.filter(s => s.status === 'pending').length;
+            const denied = allSubmissions.filter(s => s.status === 'denied').length;
+            const complianceRate = total > 0 ? Math.round((approved / total) * 100) : 0;
+
+            const statsGrid = document.getElementById('statsGrid');
+            statsGrid.innerHTML = `
+                <div class="stat-card blue">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value">${total}</div>
+                            <div class="stat-label">Total Submissions</div>
+                        </div>
+                        <div class="stat-icon">📊</div>
+                    </div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value">${approved}</div>
+                            <div class="stat-label">Approved</div>
+                        </div>
+                        <div class="stat-icon">✅</div>
+                    </div>
+                </div>
+                <div class="stat-card orange">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value">${pending}</div>
+                            <div class="stat-label">Pending Review</div>
+                        </div>
+                        <div class="stat-icon">⏳</div>
+                    </div>
+                </div>
+                <div class="stat-card purple">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value">${complianceRate}%</div>
+                            <div class="stat-label">Compliance Rate</div>
+                        </div>
+                        <div class="stat-icon">📈</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSubmissions() {
+            const filtered = currentFilter === 'all' 
+                ? allSubmissions 
+                : allSubmissions.filter(s => s.status === currentFilter);
+
+            const submissionList = document.getElementById('submissionList');
+            
+            if (filtered.length === 0) {
+                submissionList.innerHTML = `
+                    <div class="no-data">
+                        <div class="no-data-icon">📋</div>
+                        <div>No submissions found for this filter</div>
+                    </div>
+                `;
+                return;
+            }
+
+            submissionList.innerHTML = filtered.map(submission => {
+                const initials = submission.worker.split(' ').map(n => n[0]).join('').toUpperCase();
+                return `
+                <div class="submission-card ${submission.status}">
+                    <div class="submission-avatar">${initials}</div>
+                    <div class="submission-main">
+                        <div class="submission-header">
+                            <div class="worker-info">${submission.worker}</div>
+                        </div>
+                        <div class="submission-time">
+                            🕐 ${formatDateTime(submission.timestamp)}
+                            ${submission.checkType ? `• ${formatCheckType(submission.checkType)}` : ''}
+                        </div>
+                        
+                        <div class="ppe-items">
+                            <div class="ppe-items-label">Required PPE:</div>
+                            <div class="ppe-tags">
+                                ${submission.ppeItems.map(item => 
+                                    `<span class="ppe-tag">${formatPPEItem(item)}</span>`
+                                ).join('')}
+                            </div>
+                        </div>
+
+                        ${submission.aiEnabled && submission.aiResults ? `
+                            <div class="ai-results">
+                                <div class="ai-results-title">
+                                    🤖 AI Detection Results: 
+                                    <span class="ai-score ${getScoreClass(submission.aiResults.overall)}">${submission.aiResults.overall}</span>
+                                </div>
+                                <div class="ai-detection-grid">
+                                    ${Object.entries(submission.aiResults.items || {}).map(([item, detected]) => 
+                                        `<div class="ai-detection-item">
+                                            <span>${detected ? '✅' : '❌'}</span>
+                                            <span>${formatPPEItem(item)}</span>
+                                        </div>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        ${submission.supervisorNotes || submission.notes ? `
+                            <div class="supervisor-notes">
+                                <div class="notes-title">${submission.status === 'denied' ? '⚠️ Denial Reason:' : '📝 Supervisor Notes:'}</div>
+                                <div class="notes-text">${submission.supervisorNotes || submission.notes}</div>
+                                ${submission.reviewedBy ? `<div style="margin-top: 8px; color: #999; font-size: 13px;">Reviewed by: ${submission.reviewedBy}</div>` : ''}
+                            </div>
+                        ` : ''}
+
+                        ${submission.photos && submission.photos.length > 0 ? `
+                            <div class="photo-preview">
+                                ${submission.photos.map(photo => 
+                                    `<img src="${photo}" alt="PPE Photo" onclick="openImageInNewTab('${photo}')">`
+                                ).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="submission-actions">
+                        <span class="status-badge ${submission.status}">${submission.status}</span>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function filterSubmissions(filter) {
+            currentFilter = filter;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderSubmissions();
+        }
+
+        function showNoData() {
+            const submissionList = document.getElementById('submissionList');
+            submissionList.innerHTML = `
+                <div class="no-data">
+                    <div class="no-data-icon">📊</div>
+                    <div style="font-size: 18px; margin-bottom: 10px;">No Data Available</div>
+                    <div>This viewer requires data to be shared from the PPE Vault application.</div>
+                </div>
+            `;
+        }
+
+        function formatDateTime(timestamp) {
+            const date = new Date(timestamp);
+            return date.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+        }
+
+        function formatCheckType(type) {
+            return type.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+        }
+
+        function formatPPEItem(item) {
+            const names = {
+                'hard-hat': 'Hard Hat',
+                'safety-vest': 'Safety Vest',
+                'safety-glasses': 'Safety Glasses',
+                'gloves': 'Gloves',
+                'safety-boots': 'Safety Boots'
+            };
+            return names[item] || item;
+        }
+
+        function getScoreClass(score) {
+            if (!score) return '';
+            const numScore = parseInt(score);
+            if (numScore >= 80) return '';
+            if (numScore >= 60) return 'medium';
+            return 'low';
+        }
+
+        function openImageInNewTab(src) {
+            window.open(src, '_blank');
+        }
+
+        function exportJSON() {
+            const report = {
+                exportDate: new Date().toISOString(),
+                totalSubmissions: allSubmissions.length,
+                complianceRate: calculateComplianceRate(),
+                submissions: allSubmissions
+            };
+
+            const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `snapsafe-compliance-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('JSON file downloaded', 'success');
+        }
+
+        function exportCSV() {
+            const headers = ['Worker', 'Date/Time', 'Check Type', 'Status', 'PPE Items', 'AI Compliance', 'Reviewed By', 'Notes'];
+            
+            const rows = allSubmissions.map(s => [
+                s.worker,
+                formatDateTime(s.timestamp),
+                s.checkType || 'N/A',
+                s.status,
+                s.ppeItems.map(formatPPEItem).join('; '),
+                s.aiResults?.overall || 'N/A',
+                s.reviewedBy || 'Pending',
+                (s.supervisorNotes || s.notes || '').replace(/[\n\r]/g, ' ')
+            ]);
+
+            const csv = [headers, ...rows]
+                .map(row => row.map(cell => `"${cell}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `snapsafe-compliance-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('CSV file downloaded', 'success');
+        }
+
+        function calculateComplianceRate() {
+            if (allSubmissions.length === 0) return '100%';
+            const approved = allSubmissions.filter(s => s.status === 'approved').length;
+            return Math.round((approved / allSubmissions.length) * 100) + '%';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Load data when page loads
+        window.addEventListener('DOMContentLoaded', loadData);
+    </script>
+</body>
+</html>

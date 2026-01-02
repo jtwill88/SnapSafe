@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="32" fill="#2196F3"/>
+  <circle cx="96" cy="96" r="70" fill="none" stroke="white" stroke-width="10"/>
+  <path d="M60 96 L85 121 L132 74" stroke="white" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96" y="170" font-family="Arial, sans-serif" font-size="24" fill="white" text-anchor="middle" font-weight="bold">PPE Vault</text>
+</svg>

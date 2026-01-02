@@ -1,0 +1,70 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper function to check if user is authenticated
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check file size (max 10MB)
+    function isValidSize() {
+      return request.resource.size < 10 * 1024 * 1024;
+    }
+    
+    // Helper function to check if file is an image
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+    
+    // Helper function to get user's company ID from their profile
+    function getUserCompanyId() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.companyId;
+    }
+    
+    // Submissions - organized by company, then user ID and timestamp
+    match /submissions/{companyId}/{userId}/{submissionId}/{allPaths=**} {
+      // Users can only upload to their own company's folder and their own user folder
+      allow write: if isSignedIn() && 
+                      request.auth.uid == userId &&
+                      getUserCompanyId() == companyId &&
+                      isImage() && 
+                      isValidSize();
+      
+      // Users can only read from their own company's submissions
+      allow read: if isSignedIn() && getUserCompanyId() == companyId;
+    }
+    
+    // PPE photos - organized by company then user ID
+    match /ppe-photos/{companyId}/{userId}/{allPaths=**} {
+      // Users can only upload to their own company's folder
+      allow write: if isSignedIn() && 
+                      request.auth.uid == userId &&
+                      getUserCompanyId() == companyId &&
+                      isImage() && 
+                      isValidSize();
+      
+      // Users can only read from their own company
+      allow read: if isSignedIn() && getUserCompanyId() == companyId;
+    }
+    
+    // Signatures - organized by company then user ID
+    match /signatures/{companyId}/{userId}/{allPaths=**} {
+      // Users can only upload to their own company's signatures
+      allow write: if isSignedIn() && 
+                      request.auth.uid == userId &&
+                      getUserCompanyId() == companyId &&
+                      isImage() && 
+                      isValidSize();
+      
+      // Users can only read signatures from their own company
+      allow read: if isSignedIn() && getUserCompanyId() == companyId;
+    }
+    
+    // Company assets (logos, etc.) - admin only
+    match /company-assets/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if false; // Use Firebase Admin SDK for uploads
+    }
+  }
+}

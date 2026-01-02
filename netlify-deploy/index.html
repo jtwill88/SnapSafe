@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPE Vault - Workplace Safety Made Simple</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background: #fff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.25rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .btn-nav {
+            padding: 0.75rem 1.75rem;
+            background: #0f172a;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-nav:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 160px 3rem 120px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 50%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-hero {
+            padding: 1.125rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #0f172a;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        /* Features */
+        .features {
+            padding: 120px 3rem;
+            background: white;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.25rem;
+            color: #64748b;
+            margin-bottom: 5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            background: white;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 120px 3rem;
+            background: #0f172a;
+            color: white;
+        }
+
+        .pricing .section-title,
+        .pricing .section-subtitle {
+            color: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: rgba(255,255,255,0.05);
+            padding: 3rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .pricing-card.featured {
+            background: white;
+            color: #0f172a;
+            transform: scale(1.08);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .pricing-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: #10b981;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .btn-pricing {
+            width: 100%;
+            padding: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-pricing-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-pricing-primary:hover {
+            background: #1e40af;
+        }
+
+        .btn-pricing-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-pricing-secondary:hover {
+            background: white;
+            color: #0f172a;
+        }
+
+        .pricing-card.featured .btn-pricing-secondary {
+            color: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .pricing-card.featured .btn-pricing-secondary:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* Demo */
+        .demo {
+            padding: 120px 3rem;
+            background: #f8fafc;
+            text-align: center;
+        }
+
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0f1e;
+            color: white;
+            padding: 80px 3rem 40px;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .features-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" width="45" height="45" style="transform: scaleX(-1); display: inline-block; vertical-align: middle; margin-right: 8px;">
+                    <ellipse cx="50" cy="70" rx="35" ry="8" fill="white" opacity="0.2"/>
+                    <path d="M 50 25 Q 30 25 20 45 L 20 60 Q 20 65 25 65 L 75 65 Q 80 65 80 60 L 80 45 Q 70 25 50 25 Z" fill="#001f3f" stroke="white" stroke-width="3.5"/>
+                    <rect x="15" y="60" width="70" height="8" rx="2" fill="#001f3f" stroke="white" stroke-width="3"/>
+                    <path d="M 35 35 Q 50 30 65 35" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="38" cy="45" r="2" fill="white"/>
+                    <circle cx="62" cy="45" r="2" fill="white"/>
+                </svg>
+                PPE Vault
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#demo">Demo</a>
+                <button class="btn-nav" onclick="window.location.href='index.html'">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>
+            <span class="gradient-text">Workplace Safety</span><br>
+            Made Simple
+        </h1>
+        <p>AI-powered PPE compliance monitoring that keeps your team safe and your workplace compliant. Real-time verification, automated reporting, instant alerts.</p>
+        <div class="hero-buttons">
+            <a href="#pricing" class="btn-hero btn-primary">Get Started</a>
+            <a href="#demo" class="btn-hero btn-secondary">Watch Demo</a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why PPE Vault?</h2>
+            <p class="section-subtitle">Everything you need to maintain a safe workplace</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Detection</h3>
+                    <p>Advanced computer vision instantly verifies proper PPE usage including hard hats, safety glasses, gloves, and more.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📸</div>
+                    <h3>Photo Documentation</h3>
+                    <p>Capture and store compliance photos with automatic cloud backup and secure organization by company.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Real-Time Alerts</h3>
+                    <p>Supervisors receive instant notifications when safety violations are detected or compliance checks are missed.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Compliance Reports</h3>
+                    <p>Automated reporting with detailed analytics, trend tracking, and audit-ready documentation.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Enterprise Security</h3>
+                    <p>Bank-level encryption with company-isolated data storage. Your data stays private and secure.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile First</h3>
+                    <p>Works seamlessly on any device. Install as a PWA for offline access and native app experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
+            <p class="section-subtitle">Starting at $0.50 per employee/month</p>
+            
+            <div class="pricing-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                <div class="pricing-card">
+                    <h3>90-Day Storage</h3>
+                    <div class="pricing-price">$0.50 <span style="font-size: 1rem; color: #94a3b8;">/employee/mo</span></div>
+                    <p style="color: #94a3b8; margin-bottom: 1.5rem; font-weight: 600;">3-month photo retention</p>
+                    <ul class="pricing-features">
+                        <li>90-day photo storage</li>
+                        <li>AI PPE detection</li>
+                        <li>Photo documentation</li>
+                        <li>Basic reporting</li>
+                        <li>Email support</li>
+                        <li>Web & mobile access</li>
+                    </ul>
+                    <button class="btn-pricing btn-pricing-secondary" onclick="window.location.href='payment.html?plan=90-day'">Get Started</button>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <h3>1-Year Storage</h3>
+                    <div class="pricing-price">$1.00 <span style="font-size: 1rem; color: #64748b;">/employee/mo</span></div>
+                    <p style="color: #64748b; margin-bottom: 1.5rem; font-weight: 600;">12-month photo retention</p>
+                    <ul class="pricing-features">
+                        <li>1-year photo storage</li>
+                        <li>Everything in 90-Day</li>
+                        <li>Advanced AI detection</li>
+                        <li>Custom PPE requirements</li>
+                        <li>Advanced analytics</li>
+                        <li>Real-time alerts</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <button class="btn-pricing btn-pricing-primary" onclick="window.location.href='payment.html?plan=1-year'">Get Started</button>
+                </div>
+                
+                <div class="pricing-card" style="border: 2px solid #9C27B0;">
+                    <h3>Custom Storage</h3>
+                    <div class="pricing-price">
+                        <span id="customPrice">$1.35</span> <span style="font-size: 1rem; color: #94a3b8;">/employee/mo</span>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="storageYears" style="display: block; color: #64748b; font-weight: 600; margin-bottom: 0.5rem;">
+                            Storage Duration: <span id="yearsDisplay">5</span> years
+                        </label>
+                        <input 
+                            type="range" 
+                            id="storageYears" 
+                            min="1" 
+                            max="10" 
+                            value="5" 
+                            oninput="updateCustomPrice(this.value)"
+                            style="width: 100%; cursor: pointer;"
+                        >
+                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #94a3b8; margin-top: 0.25rem;">
+                            <span>1 yr</span>
+                            <span>10 yrs</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span id="customStorageText">5-year</span> photo storage</li>
+                        <li>All premium features</li>
+                        <li>Custom AI training</li>
+                        <li>Custom integrations</li>
+                        <li>API access</li>
+                        <li>Enhanced priority support</li>
+                        <li>SLA guarantees</li>
+                    </ul>
+                    <button class="btn-pricing btn-pricing-secondary" onclick="window.location.href='payment.html?plan=custom&years=' + document.getElementById('yearsDisplay').textContent">Get Started</button>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 2rem; color: #64748b; font-size: 0.9rem;">
+                All plans include unlimited daily photo uploads. Choose retention period based on your compliance needs. Cancel anytime.
+            </p>
+        </div>
+    </section>
+    
+    <script>
+        function updateCustomPrice(years) {
+            document.getElementById('yearsDisplay').textContent = years;
+            document.getElementById('customStorageText').textContent = years + '-year';
+            
+            // Pricing calculation: starts at $1.00 for 1 year, +$0.25 per additional year
+            let price = 1.00 + ((years - 1) * 0.25);
+            
+            document.getElementById('customPrice').textContent = '$' + price.toFixed(2);
+        }
+    </script>
+
+    <!-- Demo -->
+    <section id="demo" class="demo">
+        <div class="demo-container">
+            <h2 class="section-title">Try It Now</h2>
+            <p class="section-subtitle">Experience PPE Vault with pre-loaded demo data</p>
+            <button class="btn-hero btn-primary" onclick="window.location.href='index.html?demo=true'">Launch Interactive Demo</button>
+            <p style="margin-top: 1rem; color: #64748b;">No signup required • Full features included • Sample data included</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>PPE Vault</h4>
+                <p style="color: rgba(255,255,255,0.8); margin-top: 1rem;">
+                    Making workplace safety simple, smart, and accessible for everyone.
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#demo">Demo</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Compliance</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 PPE Vault. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
